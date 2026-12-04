@@ -1,240 +1,40 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#b92836">
-<title>ひらめけ！サンタ</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#fff5df"><title>サンタのプレゼント大作戦</title>
 <style>
-:root{--red:#c93443;--red2:#a91f32;--green:#176b4a;--cream:#fff8e9;--gold:#e8b84c;--ink:#49352d;--muted:#806e62;--panel:#fffdf7;--shadow:0 7px 0 rgba(91,44,32,.13)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#f8e8d1}
-body{min-height:100svh;background:radial-gradient(circle at 15% 10%,#fff7e7 0 8%,transparent 9%),radial-gradient(circle at 90% 15%,#fff7e7 0 6%,transparent 7%),linear-gradient(160deg,#f9ead5,#f4d8c0);overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
-#app{min-height:100svh;display:flex;justify-content:center;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
-.shell{width:min(100%,520px);min-height:100svh;display:flex;flex-direction:column;padding:14px 0 22px}
-.topline{display:flex;justify-content:space-between;align-items:center;color:#855d4c;font-size:12px;font-weight:800;padding:0 5px 8px}
-.brand{letter-spacing:.08em}.screen{flex:1;display:flex;flex-direction:column;gap:14px}
-.panel{background:var(--panel);border:3px solid #e7c77e;border-radius:23px;padding:18px;box-shadow:var(--shadow)}
-.titlepanel{margin:auto 0;text-align:center;padding:26px 18px 24px;background:linear-gradient(180deg,#fffdf6,#fff2d8)}
-.snow{font-size:22px;letter-spacing:12px;color:#8ab9c2}
-h1{font-size:clamp(36px,10vw,52px);line-height:1.12;color:var(--red);text-shadow:2px 3px 0 #f2cf7c;margin:12px 0 5px;font-weight:1000}
-.subtitle{font-weight:900;color:var(--green);font-size:16px;letter-spacing:.08em}
-.santa{font-size:100px;line-height:1.2;margin:12px auto 8px;filter:drop-shadow(0 5px 1px #e7c77e)}
-.btn{display:block;width:100%;padding:15px 18px;border-radius:16px;background:var(--red);color:white;font-weight:900;font-size:18px;box-shadow:0 5px 0 var(--red2);margin-top:10px}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
-.btn.secondary{background:var(--green);box-shadow:0 5px 0 #0d4c34}
-.btn.light{background:#f5e5c4;color:#694b35;box-shadow:0 5px 0 #ddc18e}
-.btn.small{font-size:14px;padding:10px 12px;margin-top:0;width:auto}
-.buttonrow{display:flex;gap:10px}.buttonrow>*{flex:1}
-h2{font-size:23px;color:var(--red);margin:0 0 4px;line-height:1.25}
-h3{font-size:17px;margin:0 0 8px;color:var(--green)}
-p{line-height:1.75;margin:5px 0}
-.center{text-align:center}.muted{color:var(--muted);font-size:13px}
-.step{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.08em}
-.childhead{display:flex;align-items:center;gap:14px}
-.childface{width:100px;height:100px;flex:none;border-radius:24px;background:#ffedcb;display:grid;place-items:center;font-size:62px;border:2px solid #e8c77c}
-.profile{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;margin-top:12px}
-.profile span{color:#977d6b}.event{margin-top:12px;background:#fff1d4;border-radius:13px;padding:10px 12px;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.hintcard{min-width:0;min-height:94px;border-radius:13px;border:2px solid #d8b66e;background:linear-gradient(145deg,#d44a50,#a92035);color:white;padding:7px 3px;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 0 #8e1c2d}
-.hintcard .gift{font-size:27px}.hintcard.open{background:#fff5d9;color:#64452f;border-color:#e0bd69;box-shadow:none}
-.hintcard:disabled{opacity:1}
-.hinttext{font-size:12px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
-.progress{height:9px;background:#f0dfc2;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--green);border-radius:20px}
-.choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.choice{background:#fff7e6;border:2px solid #e5c987;border-radius:17px;padding:14px 8px;color:var(--ink);font-weight:900;min-height:95px;box-shadow:0 3px 0 #e7d6b5}
-.choice .emoji{display:block;font-size:34px;margin-bottom:4px}.choice.selected{border-color:var(--red);background:#ffe5df;box-shadow:0 0 0 2px #f2a8a0 inset}
-.selectionbar{background:#f7edd9;border-radius:13px;padding:10px;font-size:13px;line-height:1.6}
-.reactionface{font-size:104px;text-align:center;line-height:1.1;margin:4px 0}
-.judgement{font-size:30px;font-weight:1000;color:var(--red);text-align:center}
-.childquote{font-size:18px;font-weight:900;text-align:center;background:#fff0d2;border-radius:15px;padding:14px}
-.scoregrid{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:14px;padding:12px;background:#fff8e9;border-radius:13px}
-.scoregrid strong{font-variant-numeric:tabular-nums}
-.rank{font-size:40px;color:var(--red);font-weight:1000;text-align:center;text-shadow:2px 2px #f3d58a}
-.rankletter{font-size:26px;color:var(--green);font-weight:1000;text-align:center}
-.settingsrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eadcc3}
-.settingsrow:last-child{border:0}.switch{display:flex;align-items:center;gap:8px;font-weight:900}
-input[type=range]{width:100%;accent-color:var(--red)}
-.toggle{width:48px;height:28px;border-radius:20px;background:#b9afa3;position:relative}
-.toggle:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:white;top:3px;left:3px;transition:.15s}
-.toggle.on{background:var(--green)}.toggle.on:after{left:23px}
-.modalback{position:fixed;inset:0;background:#3b292b88;display:grid;place-items:center;padding:18px;z-index:10}
-.modal{width:min(100%,460px);background:#fffdf7;border:3px solid #e7c77e;border-radius:22px;padding:20px;box-shadow:0 15px 45px #39202055;max-height:90svh;overflow:auto}
-.hidden{display:none!important}
-.footer{font-size:11px;text-align:center;color:#9a7e69;padding-top:10px}
-@media(min-height:800px){.shell{padding-top:22px}.screen{gap:18px}.panel{padding:20px}}
-</style>
-</head>
-<body>
-<div id="app"><main class="shell">
- <div class="topline"><span class="brand">🎄 ひらめけ！サンタ</span><span id="hud" class="hidden"></span></div>
- <section id="screen" class="screen"></section>
- <div class="footer">MERRY CHRISTMAS · SANTA EXAM</div>
-</main></div>
-<div id="modalroot"></div>
+:root{--r:#d94b45;--g:#287a55;--cream:#fff8e9;--ink:#493b32}*{box-sizing:border-box}body{margin:0;background:#fff5df;color:var(--ink);font-family:"Yu Gothic",system-ui,sans-serif}#app{max-width:600px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:900;color:var(--g)}.pill{background:#e5f2e8;border-radius:30px;padding:7px 13px}.panel{background:#fffdf7;border:2px solid #f0dfc4;border-radius:17px;padding:12px;margin-bottom:10px}.profile{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center}.avatar{height:96px;border-radius:15px;background:#fce5d8;display:grid;place-items:center;font-size:62px}.name{font-size:21px;font-weight:1000;color:var(--r)}.meta,.small{font-size:12px;line-height:1.7;color:#88786b}.comment{font-size:13px;line-height:1.6;margin:0}.answer{width:100%;padding:14px;border:0;border-radius:15px;background:var(--r);color:white;font-size:17px;font-weight:1000;margin:2px 0 12px}.hints{display:grid;gap:8px}.hint{border:0;border-radius:13px;min-height:52px;padding:10px 13px;text-align:left;color:white;font-weight:900;position:relative;overflow:hidden}.hint:nth-child(1){background:#d9574e}.hint:nth-child(2){background:#34835c}.hint:nth-child(3){background:#d7a331;color:#493b32}.hint:nth-child(4){background:#5689b8}.hint:nth-child(5){background:#8a6bb0}.hint.open{background:#fffdf7;color:var(--ink);border:2px solid #dfcba9}.hint .txt{display:none}.hint.open .txt{display:inline}.hint.open .cover{display:none}.overlay{position:fixed;inset:0;background:#35291dcc;display:none;align-items:flex-end;justify-content:center;padding:10px}.overlay.show{display:flex}.sheet{width:min(600px,100%);max-height:90svh;overflow:auto;background:var(--cream);border-radius:20px;padding:17px;border:3px solid #e9d4b2}.sheet h2{margin:0 0 5px;color:var(--g)}.sub{font-size:12px;color:#88786b;margin:0 0 12px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.choice{background:white;border:2px solid #ecdcc3;border-radius:14px;padding:12px 7px;font-weight:900;min-height:70px}.choice .emoji{display:block;font-size:28px}.choice.selected{border-color:var(--r);background:#fff0e8}.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:900}.back{background:#eadfce}.next{background:var(--g);color:white}.next:disabled{opacity:.4}.breakdown{background:white;border-radius:13px;padding:12px;text-align:left;line-height:1.8;margin:12px 0}.total{font-size:28px;font-weight:1000;color:var(--g);text-align:center}.reaction{text-align:center;font-size:42px}
+</style></head><body><main id="app">
+<div class="top"><span class="pill" id="progress">1人目</span><span id="running">現在 0点</span></div>
+<section class="panel profile"><div class="avatar" id="avatar">👧</div><div><div class="name" id="name"></div><div class="meta" id="meta"></div></div></section>
+<section class="panel"><p class="comment" id="comment"></p></section>
+<button class="answer" id="answer">🎁 プレゼントはこれだ！</button><div class="hints" id="hints"></div><p class="small">ヒントは好きな順番で開けられるよ。開いたヒントはそのまま残るよ。</p>
+</main><div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <script>
-"use strict";
-
-/* =========================================================
-   DATA AREA
-   プレゼント・属性・ヒント・子どもデータはここに集約。
-   新しい本体を追加するときは PRESENTS にデータを追加する。
-   ========================================================= */
-const PRESENTS = [
- {id:"bicycle",name:"自転車",emoji:"🚲",attributeGroups:[
-   {id:"color",label:"色",options:[{id:"red",label:"赤",emoji:"🟥",clue:"赤い色のものにひかれているみたい"},{id:"blue",label:"青",emoji:"🟦",clue:"青い色が気になっているみたい"},{id:"yellow",label:"黄",emoji:"🟨",clue:"黄色を見ると楽しい気分になるみたい"}]},
-   {id:"style",label:"タイプ",options:[{id:"sporty",label:"スポーティー",emoji:"🏁",clue:"速そうでかっこいい雰囲気が好きみたい"},{id:"cute",label:"かわいい",emoji:"🌼",clue:"かわいらしいデザインが好きみたい"},{id:"simple",label:"シンプル",emoji:"✨",clue:"すっきりした見た目が好みみたい"}]}
- ],bodyHints:["外で風を感じながら楽しめるものを考えているみたい","自分で動かして遊ぶというより、自分が乗って楽しむものみたい","おうちの中より、外で活躍するものがよさそう"]},
- {id:"rc",name:"ラジコン",emoji:"🚗",attributeGroups:[
-   {id:"color",label:"色",options:[{id:"red",label:"赤",emoji:"🟥",clue:"赤い色のものにひかれているみたい"},{id:"blue",label:"青",emoji:"🟦",clue:"青い色が気になっているみたい"},{id:"yellow",label:"黄",emoji:"🟨",clue:"黄色を見ると楽しい気分になるみたい"}]},
-   {id:"type",label:"タイプ",options:[{id:"car",label:"スポーツカー",emoji:"🏎️",clue:"車らしいスピード感のある形が好きみたい"},{id:"truck",label:"トラック",emoji:"🚚",clue:"荷物を運ぶ車の形に興味があるみたい"},{id:"buggy",label:"バギー",emoji:"🏁",clue:"元気に走り回れそうな形が好きみたい"}]}
- ],bodyHints:["手元で操作して動かすものに興味があるみたい","自分の思いどおりに動かせる遊びが好きみたい","動くものを見ているとワクワクするみたい"]},
- {id:"plush",name:"ぬいぐるみ",emoji:"🧸",attributeGroups:[
-   {id:"animal",label:"動物",options:[{id:"bear",label:"くま",emoji:"🐻",clue:"くまの仲間がとくに好きみたい"},{id:"rabbit",label:"うさぎ",emoji:"🐰",clue:"長い耳の動物が気になるみたい"},{id:"cat",label:"ねこ",emoji:"🐱",clue:"ねこのかわいらしさが好きみたい"}]},
-   {id:"size",label:"大きさ",options:[{id:"small",label:"小さい",emoji:"🤏",clue:"手元に置けるくらいの大きさがよさそう"},{id:"medium",label:"ふつう",emoji:"🧸",clue:"抱きしめやすい大きさがよさそう"},{id:"large",label:"大きい",emoji:"🙌",clue:"ぎゅっと抱きしめられる大きさがよさそう"}]}
- ],bodyHints:["そばに置いて、いつでも一緒にいられるものがいいみたい","やわらかくて、触っていると安心できるものが好きみたい","遊ぶだけでなく、大切な友だちのようにできるものみたい"]},
- {id:"encyclopedia",name:"図鑑",emoji:"📚",attributeGroups:[
-   {id:"genre",label:"ジャンル",options:[{id:"dinosaur",label:"恐竜",emoji:"🦖",clue:"大昔に生きていた生き物を知りたいみたい"},{id:"animal",label:"動物",emoji:"🦁",clue:"いろいろな動物のことを知りたいみたい"},{id:"vehicle",label:"乗り物",emoji:"🚀",clue:"乗り物のしくみや種類に興味があるみたい"}]},
-   {id:"difficulty",label:"難易度",options:[{id:"easy",label:"簡単",emoji:"🌱",clue:"写真や絵が多く、やさしく読めるものがよさそう"},{id:"normal",label:"普通",emoji:"📖",clue:"子ども向けの標準的な説明がちょうどよさそう"},{id:"hard",label:"難しい",emoji:"🔎",clue:"くわしい説明まで読めるものがよさそう"}]}
- ],bodyHints:["知らないことを調べたり、新しい発見をしたりできるものみたい","読んで知識を増やすことが楽しみみたい","写真や絵を見ながら、いろいろなことを学べるものみたい"]},
- {id:"game",name:"ゲームソフト",emoji:"🎮",attributeGroups:[
-   {id:"genre",label:"ジャンル",options:[{id:"adventure",label:"冒険",emoji:"🗺️",clue:"知らない場所を冒険する遊びが好きみたい"},{id:"sports",label:"スポーツ",emoji:"⚽",clue:"スポーツで競ったり遊んだりするのが好きみたい"},{id:"puzzle",label:"パズル",emoji:"🧩",clue:"考えて解く遊びに夢中みたい"}]},
-   {id:"difficulty",label:"難易度",options:[{id:"easy",label:"簡単",emoji:"🌱",clue:"気軽に楽しめるやさしい難しさがよさそう"},{id:"normal",label:"普通",emoji:"🎯",clue:"ほどよく遊びごたえのある難しさがよさそう"},{id:"hard",label:"難しい",emoji:"🔥",clue:"何度も挑戦したくなる難しさがよさそう"}]}
- ],bodyHints:["画面の中の世界で遊ぶものが気になっているみたい","何度もくり返し楽しめる遊びがいいみたい","自分で操作して、物語や遊びを進めるものみたい"]}
+const gifts=[
+{id:"bike",cat:"自転車・乗り物",name:"自転車",emoji:"🚲",attrs:[["色",["赤","青","黄"]],["種類",["マウンテンバイク","シティサイクル","ロードバイク"]]],hints:["大人用の自転車で練習している","家族とサイクリングに出かけることがある","自転車で遠くまで出かけてみたい","友達が自転車に乗っている","今使っている自転車が小さくなってきた"],common:["乗り物に興味がある","車や乗り物を見るのが好き","広い場所で遊ぶのが好き"]},
+{id:"rc",cat:"おもちゃ・ホビー",name:"ラジコン",emoji:"🏎️",attrs:[["色",["赤","青","黄"]],["車種",["スポーツカー","トラック","オフロードカー"]]],hints:["車屋さんの前を通ると、車を眺めて立ち止まることがある","ミニカーを集めている","車のおもちゃを分解したり組み立てたりするのが好き","車の動く仕組みに興味がある","ラジコンで遊んでいる友達がいる"],common:["乗り物に興味がある","車や乗り物を見るのが好き","広い場所で遊ぶのが好き"]},
+{id:"plush",cat:"ぬいぐるみ・人形",name:"ぬいぐるみ",emoji:"🧸",attrs:[["大きさ",["小さい","普通","大きい"]],["動物",["くま","うさぎ","ねこ"]]],hints:["ぬいぐるみと一緒に寝たい","部屋にぬいぐるみを飾っている","動物のぬいぐるみを持っている","ぬいぐるみを集めている","抱っこするのが好き"],common:["動物が好き","動物園に行くのが好き"]},
+{id:"book",cat:"本・学習用品",name:"図鑑",emoji:"📚",attrs:[["大きさ",["小さい","普通","大きい"]],["テーマ",["動物","恐竜","宇宙"]]],hints:["家に図鑑が何冊かある","生き物の名前を調べることがある","図鑑を見ながら絵を描くことがある","博物館の展示を見るのが好き","知らないことを調べるのが好き"],common:["動物が好き","動物園に行くのが好き"]},
+{id:"game",cat:"ゲーム・電子機器",name:"ゲームソフト",emoji:"🎮",attrs:[["遊び方",["1人","対戦","協力"]],["ジャンル",["冒険","レース","パズル"]]],hints:["テレビや動画を見たり、ゲームで遊んだりするのが好き","家にゲームソフトが何本かある","兄弟とテレビゲームで遊ぶことがある","友達とゲームの話をすることが多い","ゲームのキャラクターが描かれた文房具を持っている"],common:[]}
 ];
-
-const CHILDREN = [
- {name:"はると",sex:"男の子",age:8,face:"🧒",personality:"元気いっぱい",hobby:"外で遊ぶこと",family:"お父さん・お母さん",pet:"犬",event:"このごろ、お父さんと公園で過ごす時間が増えたみたい。"},
- {name:"みお",sex:"女の子",age:7,face:"👧",personality:"好奇心旺盛",hobby:"本を読むこと",family:"お母さん・お姉ちゃん",pet:"なし",event:"最近、知らないことを見つけるとすぐに調べたがるみたい。"},
- {name:"そうた",sex:"男の子",age:9,face:"👦",personality:"負けずぎらい",hobby:"ゲーム",family:"お父さん・お母さん・弟",pet:"ねこ",event:"友だちと遊んだことを、家でも楽しそうに話しているみたい。"},
- {name:"ゆい",sex:"女の子",age:6,face:"👧🏻",personality:"やさしい",hobby:"ぬいぐるみ遊び",family:"お父さん・お母さん",pet:"うさぎ",event:"お気に入りのものを、いつも大切にそばに置いているみたい。"},
- {name:"りく",sex:"男の子",age:10,face:"🧑",personality:"おだやか",hobby:"乗り物を見ること",family:"お母さん・お兄ちゃん",pet:"なし",event:"このごろ、図書館や本屋さんに行くのを楽しみにしているみたい。"},
- {name:"さくら",sex:"女の子",age:8,face:"👧",personality:"想像力豊か",hobby:"絵を描くこと",family:"お父さん・お母さん・妹",pet:"犬",event:"最近、好きなものの絵をノートにたくさん描いているみたい。"},
- {name:"けんた",sex:"男の子",age:7,face:"🧒🏻",personality:"好奇心旺盛",hobby:"工作",family:"お父さん・お母さん",pet:"なし",event:"身のまわりのものがどう動くのか、よく観察しているみたい。"}
+const kids=[
+{name:"ゆうた",age:9,sex:"男の子",person:"活発",hobby:"スポーツ・運動",family:"両親・弟",home:"一戸建て",pet:"犬",face:"👦",comment:"最近、パパと外で体を動かして遊ぶことが多いみたい。",gift:"bike"},
+{name:"さくら",age:8,sex:"女の子",person:"おとなしい",hobby:"読書・物語",family:"母親・祖母",home:"マンション",pet:"猫",face:"👧",comment:"動物園に行ったときは、すごく楽しそうだったよ。",gift:"plush"},
+{name:"そうた",age:7,sex:"男の子",person:"好奇心旺盛",hobby:"ゲーム",family:"両親・姉",home:"一戸建て",pet:"なし",face:"🧒",comment:"家ではテレビゲームや動画をよく楽しんでいるよ。",gift:"rc"},
+{name:"りく",age:11,sex:"男の子",person:"しっかり者",hobby:"動物・生き物",family:"両親・妹",home:"地方の小さな町",pet:"魚",face:"👦",comment:"知らないことを見つけると、すぐに調べたくなるみたい。",gift:"book"},
+{name:"みお",age:10,sex:"女の子",person:"負けず嫌い",hobby:"ゲーム",family:"両親・兄",home:"マンション",pet:"なし",face:"👧",comment:"友達と遊ぶときは、何度でも挑戦しているよ。",gift:"game"}
 ];
-
-const RANKS = [
- {name:"見習い",letter:"D",min:0,max:199,santa:"🎅🏻"},
- {name:"普通",letter:"C",min:200,max:299,santa:"🎅"},
- {name:"エリート",letter:"B",min:300,max:399,santa:"🎅"},
- {name:"トップ",letter:"A",min:400,max:479,santa:"🧑‍🎄"},
- {name:"マスター",letter:"S",min:480,max:559,santa:"🧑‍🎄"},
- {name:"レジェンド",letter:"SS",min:560,max:619,santa:"✨🎅✨"},
- {name:"サンタクロースゴッド",letter:"SSS",min:620,max:650,santa:"🌟🎅🌟"}
-];
-
-const SETTINGS_KEY="hiramekeSantaSettings_v2";
-const defaultSettings={bgmOn:false,bgmVolume:0.35,sfxOn:true,sfxVolume:0.65};
-let settings={...defaultSettings};
-try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")}}catch(e){}
-let audioCtx=null,bgmOsc=null,bgmGain=null,bgmTimer=null;
-function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}}
-function audio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC()}if(audioCtx?.state==="suspended")audioCtx.resume();return audioCtx}
-function stopBgm(){if(bgmOsc){try{bgmOsc.stop()}catch(e){}bgmOsc=null}if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
-function startBgm(){if(!settings.bgmOn)return;const c=audio();if(!c)return;stopBgm();bgmGain=c.createGain();bgmGain.gain.value=settings.bgmVolume*.045;bgmGain.connect(c.destination);let note=0;const seq=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];const play=()=>{if(!settings.bgmOn||!audioCtx)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=seq[note++%seq.length];g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.35,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.28);o.connect(g);g.connect(bgmGain);o.start();o.stop(c.currentTime+.3)};play();bgmTimer=setInterval(play,340)}
-function refreshBgm(){if(settings.bgmOn)startBgm();else stopBgm()}
-function sfx(kind="tap"){if(!settings.sfxOn)return;const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();const now=c.currentTime;const f=kind==="good"?[660,880,1100]:kind==="bad"?[330,260]:[520,680];o.type="sine";o.frequency.setValueAtTime(f[0],now);if(f[1])o.frequency.setValueAtTime(f[1],now+.09);if(f[2])o.frequency.setValueAtTime(f[2],now+.18);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,settings.sfxVolume*.12),now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+.28);o.connect(g);g.connect(c.destination);o.start();o.stop(now+.3)}
-
-const $=id=>document.getElementById(id);
-const screen=$("screen"),hud=$("hud"),modalroot=$("modalroot");
-let state={page:"title",round:0,kids:[],current:null,opened:[],selection:{body:null,a:null,b:null},selectionStage:0,results:[],total:0,resultReveal:false};
-
-function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
-function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function attrOption(present,groupIndex,id){return present.attributeGroups[groupIndex].options.find(o=>o.id===id)}
-function generateCase(child){
- const present=pick(PRESENTS);
- const targetAttrs=present.attributeGroups.map(g=>pick(g.options));
- const profile={...child};
- // 本体・属性A・属性Bの必須ヒント各1枚＋既存の一般ヒントから2枚。最後に順番をシャッフル。
- const required=[
-  {kind:"body",text:pick(present.bodyHints)},
-  {kind:"a",text:targetAttrs[0].clue},
-  {kind:"b",text:targetAttrs[1].clue}
- ];
- const general=[
-  {kind:"general",text:pick(["家族と過ごす時間も大切にしているみたい","気に入ったものは長く楽しみたいみたい","最近、好きなことに使う時間が増えているみたい","プレゼントをもらったら、すぐに試してみたいみたい"])},
-  {kind:"general",text:pick(["お休みの日にも楽しめるものがよさそう","自分の好きなことをもっと楽しめるものがいいみたい","前から気になっていたものがあるみたい","新しいことに挑戦するのが楽しみみたい"])}
- ];
- return {child:profile,presentId:present.id,targetAttrs:targetAttrs.map(x=>x.id),hints:shuffle([...required,...general])};
-}
-function startGame(){sfx();state.round=0;state.total=0;state.results=[];state.kids=shuffle(CHILDREN).slice(0,5).map(c=>generateCase(c));showCase()}
-function showCase(){state.current=state.kids[state.round];state.opened=[];state.selection={body:null,a:null,b:null};state.selectionStage=0;state.page="profile";render()}
-function getPresent(id){return PRESENTS.find(p=>p.id===id)}
-function showSettings(){sfx();modalroot.innerHTML=`<div class="modalback" id="backdrop"><div class="modal"><div class="buttonrow" style="align-items:center"><h2 style="flex:1">⚙️ 設定</h2><button class="btn small light" id="closeSettings">閉じる</button></div>
- <div class="settingsrow"><div><strong>BGM</strong><div class="muted">ゲーム中の音楽</div></div><button class="toggle ${settings.bgmOn?"on":""}" id="bgmToggle" aria-label="BGM ON/OFF"></button></div>
- <div class="settingsrow"><label for="bgmVol"><strong>BGM 音量</strong><input id="bgmVol" type="range" min="0" max="100" value="${Math.round(settings.bgmVolume*100)}"></label><strong id="bgmVal">${Math.round(settings.bgmVolume*100)}%</strong></div>
- <div class="settingsrow"><div><strong>効果音</strong><div class="muted">ボタン・演出の音</div></div><button class="toggle ${settings.sfxOn?"on":""}" id="sfxToggle" aria-label="効果音 ON/OFF"></button></div>
- <div class="settingsrow"><label for="sfxVol"><strong>効果音 音量</strong><input id="sfxVol" type="range" min="0" max="100" value="${Math.round(settings.sfxVolume*100)}"></label><strong id="sfxVal">${Math.round(settings.sfxVolume*100)}%</strong></div>
- <p class="muted">設定はこの端末に保存され、次回起動時にも引き継がれるよ。</p></div></div>`;
- $("closeSettings").onclick=()=>{modalroot.innerHTML="";sfx()};$("backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")modalroot.innerHTML=""});
- $("bgmToggle").onclick=()=>{settings.bgmOn=!settings.bgmOn;saveSettings();$("bgmToggle").classList.toggle("on",settings.bgmOn);refreshBgm()};
- $("sfxToggle").onclick=()=>{settings.sfxOn=!settings.sfxOn;saveSettings();$("sfxToggle").classList.toggle("on",settings.sfxOn);sfx()};
- $("bgmVol").oninput=e=>{settings.bgmVolume=Number(e.target.value)/100;$("bgmVal").textContent=e.target.value+"%";saveSettings();if(bgmGain)bgmGain.gain.value=settings.bgmVolume*.045};
- $("sfxVol").oninput=e=>{settings.sfxVolume=Number(e.target.value)/100;$("sfxVal").textContent=e.target.value+"%";saveSettings();sfx()};
-}
-function setPage(page){state.page=page;render()}
-function render(){
- hud.classList.toggle("hidden",!["profile","select","reaction"].includes(state.page));
- if(!hud.classList.contains("hidden"))hud.textContent=`${state.round+1}人目 / 5人　・　${state.total}点`;
- if(state.page==="title")renderTitle();
- if(state.page==="intro")renderIntro();
- if(state.page==="profile")renderProfile();
- if(state.page==="select")renderSelect();
- if(state.page==="reaction")renderReaction();
- if(state.page==="result")renderResult();
-}
-function renderTitle(){stopBgm();screen.innerHTML=`<div class="panel titlepanel"><div class="snow">✦ ❄ ✦</div><div class="santa">🎅</div><h1>ひらめけ！<br>サンタ</h1><div class="subtitle">目指せレジェンドサンタ</div><p class="muted">きみは5人の子どもが欲しいプレゼントを当てられるかな？</p><button class="btn" id="start">ゲームスタート</button><button class="btn secondary" id="settings">⚙ 設定</button></div>`;$("start").onclick=()=>{audio();sfx();setPage("intro")};$("settings").onclick=showSettings}
-function renderIntro(){screen.innerHTML=`<div class="panel" style="margin:auto 0"><div class="step">SANTA EXAMINATION · 01 / 02</div><h2>もうすぐ、クリスマス！</h2><p>今年もクリスマスが近づきました。</p><p>世界中の子どもたちにプレゼントを届けるサンタクロース。</p><p>実は、サンタクロースになるためには、ある大切な試験があるのです。</p><div class="buttonrow"><button class="btn light" id="backTitle">タイトルへ</button><button class="btn" id="nextIntro">つぎへ</button></div></div>`;$("backTitle").onclick=()=>setPage("title");$("nextIntro").onclick=()=>{screen.innerHTML=`<div class="panel" style="margin:auto 0"><div class="step">SANTA EXAMINATION · 02 / 02</div><h2>サンタクロース試験に挑戦！</h2><p>試験の内容は、とってもシンプル。</p><p><strong>5人の子どもたちが欲しがっているプレゼントを当てること！</strong></p><p>プロフィールやヒントを手がかりに、ぴったりのプレゼントを選びましょう。</p><p>きみは立派なサンタクロースになれるかな？</p><button class="btn" id="begin">試験をはじめる！</button></div>`;$("begin").onclick=startGame}}
-function renderProfile(){
- const c=state.current.child,opened=state.opened.length;
- screen.innerHTML=`<div class="step">CHILD ${state.round+1} / 5　｜　プロフィール</div><div class="panel"><div class="childhead"><div class="childface">${c.face}</div><div><h2>${c.name}</h2><strong>${c.age}歳・${c.sex}</strong><div class="muted">${c.personality}</div></div></div>
- <div class="profile"><div><span>好きなこと：</span>${c.hobby}</div><div><span>ペット：</span>${c.pet}</div><div><span>家族：</span>${c.family}</div><div><span>性格：</span>${c.personality}</div></div><div class="event"><strong>最近のできごと</strong><br>${c.event}</div></div>
- <div class="panel"><div class="buttonrow" style="align-items:center"><h3 style="flex:1">🎁 ヒントカード</h3><strong>${opened} / 5</strong></div><div class="progress"><i style="width:${opened*20}%"></i></div><p class="muted">好きな順番でカードを開こう。開いたヒントは残るよ。</p><div class="cards">${state.current.hints.map((h,i)=>`<button class="hintcard ${state.opened.includes(i)?"open":""}" data-hint="${i}" ${state.opened.includes(i)?"disabled":""}>${state.opened.includes(i)?`<span class="hinttext">${h.text}</span>`:`<span class="gift">🎁</span><span>ヒント ${i+1}</span>`}</button>`).join("")}</div>
- <div class="buttonrow" style="margin-top:12px"><button class="btn light" id="openRandom">おまかせで開く</button><button class="btn" id="choosePresent">プレゼントを選ぶ</button></div></div>`;
- screen.querySelectorAll("[data-hint]").forEach(b=>b.onclick=()=>openHint(Number(b.dataset.hint)));
- $("openRandom").onclick=()=>{const remaining=state.current.hints.map((_,i)=>i).filter(i=>!state.opened.includes(i));if(remaining.length)openHint(pick(remaining))};
- $("choosePresent").onclick=()=>{sfx();setPage("select")};
-}
-function openHint(i){if(state.opened.includes(i))return;state.opened.push(i);sfx("good");renderProfile();const h=state.current.hints[i];const card=screen.querySelector(`[data-hint="${i}"]`);if(card){card.classList.add("open");}}
-function renderSelect(){
- const p=state.selection.body?getPresent(state.selection.body):null;
- let stage=p?state.selectionStage:0;
- let title=stage===0?"プレゼント本体を選ぼう":stage===1?`${p.attributeGroups[0].label}を選ぼう`:`${p.attributeGroups[1].label}を選ぼう`;
- let options=stage===0?PRESENTS.map(x=>({id:x.id,label:x.name,emoji:x.emoji})):p.attributeGroups[stage-1].options;
- screen.innerHTML=`<div class="step">プレゼント選択　｜　${state.round+1}人目</div><div class="panel"><h2>${title}</h2><p class="muted">絵をタップして選択しよう。</p><div class="choicegrid">${options.map(o=>`<button class="choice ${((stage===0&&state.selection.body===o.id)||(stage===1&&state.selection.a===o.id)||(stage===2&&state.selection.b===o.id))?"selected":""}" data-choice="${o.id}"><span class="emoji">${o.emoji}</span>${o.label}</button>`).join("")}</div>
- <div class="selectionbar" style="margin-top:13px">選択中：${p?`${p.emoji} ${p.name}`:"本体未選択"}${p&&state.selection.a?` ／ ${attrOption(p,0,state.selection.a)?.label||""}`:""}${p&&state.selection.b?` ／ ${attrOption(p,1,state.selection.b)?.label||""}`:""}</div>
- <div class="buttonrow" style="margin-top:12px"><button class="btn light" id="prev">戻る</button><button class="btn" id="advance" ${stage===2&&!state.selection.b?"disabled":stage===1&&!state.selection.a?"disabled":stage===0&&!state.selection.body?"disabled":""}>${stage===2?"この内容で確認":"決定"}</button></div></div>`;
- screen.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{sfx();if(stage===0){state.selection={body:b.dataset.choice,a:null,b:null};state.selectionStage=1}else if(stage===1){state.selection.a=b.dataset.choice;state.selection.b=null;state.selectionStage=2}else{state.selection.b=b.dataset.choice}renderSelect()});
- $("prev").onclick=()=>{sfx();if(stage===2){state.selection.a=null;state.selection.b=null;state.selectionStage=1;renderSelect()}else if(stage===1){state.selection={body:null,a:null,b:null};state.selectionStage=0;renderSelect()}else setPage("profile")};
- $("advance").onclick=()=>{sfx();if(stage===0){renderSelect()}else if(stage===1){renderSelect()}else showConfirm()};
-}
-function showConfirm(){const p=getPresent(state.selection.body),a=attrOption(p,0,state.selection.a),b=attrOption(p,1,state.selection.b);modalroot.innerHTML=`<div class="modalback" id="confirmBack"><div class="modal center"><h2>このプレゼントで決定する？</h2><div style="font-size:55px;margin:10px">${p.emoji}</div><p><strong>${p.name}・${a.label}・${b.label}</strong></p><p class="muted">決定後のやり直しはできないよ。</p><div class="buttonrow"><button class="btn light" id="editAnswer">選び直す</button><button class="btn" id="finalAnswer">決定！</button></div></div></div>`;$("editAnswer").onclick=()=>modalroot.innerHTML="";$("finalAnswer").onclick=()=>{modalroot.innerHTML="";judge()}}
-function judge(){
- const target=state.current,guess=state.selection,bodyOK=guess.body===target.presentId,p=getPresent(target.presentId);
- const aOK=bodyOK&&guess.a===target.targetAttrs[0],bOK=bodyOK&&guess.b===target.targetAttrs[1];
- const bodyPts=bodyOK?70:0, aPts=aOK?15:0,bPts=bOK?15:0;
- const bonus=[30,24,18,12,6,0][state.opened.length]??0;
- const points=bodyPts+aPts+bPts+bonus;
- let tier= !bodyOK?3:(aOK&&bOK?0:(aOK||bOK?1:2));
- const judgments=["大正解！！","正解！","おしい！","残念…"];
- const comments=["やったー！ありがとう！！","ありがとう！こういうの欲しかったの！","…ありがと…","こんなの欲しく無いよぉ…"];
- const result={bodyOK,aOK,bOK,bodyPts,aPts,bPts,bonus,points,tier,judgment:judgments[tier],comment:comments[tier],targetPresent:p};
- state.results.push(result);state.total+=points;state.currentResult=result;setPage("reaction");sfx(tier<2?"good":"bad");
-}
-function renderReaction(){
- const r=state.currentResult,c=state.current.child,guess=state.selection,p=getPresent(guess.body);
- const attrA=p.attributeGroups[0].options.find(o=>o.id===guess.a),attrB=p.attributeGroups[1].options.find(o=>o.id===guess.b);
- screen.innerHTML=`<div class="step">CHILD ${state.round+1} / 5　｜　プレゼントの結果</div><div class="panel"><div class="reactionface">${r.tier===0?"🤩":r.tier===1?"😊":r.tier===2?"😐":"😢"}</div><div class="judgement">${r.judgment}</div><div class="childquote">${r.comment}</div><p class="center"><strong>${c.name}</strong>に届けたプレゼント</p><div class="center" style="font-size:23px;font-weight:900">${p.emoji} ${p.name}<br><span style="font-size:15px">${attrA.label} ／ ${attrB.label}</span></div></div>
- <div class="panel"><h3>今回の得点</h3><div class="scoregrid"><span>本体 ${r.bodyOK?"正解":"不正解"}</span><strong>${r.bodyPts} / 70</strong><span>属性A ${r.aOK?"正解":"不正解"}</span><strong>${r.aPts} / 15</strong><span>属性B ${r.bOK?"正解":"不正解"}</span><strong>${r.bPts} / 15</strong><span>ヒントボーナス</span><strong>${r.bonus} / 30</strong><span style="font-weight:1000">今回の合計</span><strong>${r.points} 点</strong></div><p class="muted">本当の欲しかったプレゼント：${r.targetPresent.emoji} ${r.targetPresent.name}・${attrOption(r.targetPresent,0,state.current.targetAttrs[0]).label}・${attrOption(r.targetPresent,1,state.current.targetAttrs[1]).label}</p><button class="btn" id="nextChild">${state.round===4?"結果を見る":"次の子どもへ"}</button></div>`;
- $("nextChild").onclick=()=>{sfx();if(state.round===4){setPage("result")}else{state.round++;showCase()}}
-}
-function renderResult(){
- const rank=RANKS.find(r=>state.total>=r.min&&state.total<=r.max)||RANKS[0];
- screen.innerHTML=`<div class="step center">SANTA EXAMINATION · RESULT</div><div class="panel center"><div class="santa" style="font-size:86px">${rank.santa}</div><h2>試験結果発表！</h2><div class="rank">${rank.name==="サンタクロースゴッド"?"サンタクロースゴッド":rank.name}</div><div class="rankletter">${rank.letter}</div><div style="font-size:38px;font-weight:1000;margin:8px">${state.total} <small style="font-size:18px">/ 650 点</small></div><p>${rank.name==="サンタクロースゴッド"?"伝説を超えたサンタクロース！":"5人の子どもたちのプレゼントを届けたよ！"}</p><div class="scoregrid" style="text-align:left">${state.results.map((r,i)=>`<span>${i+1}人目：${r.judgment}</span><strong>${r.points}点</strong>`).join("")}</div><p class="muted">画面をタップすると、タイトルへ戻るボタンが現れるよ。</p><button class="btn hidden" id="returnTitle">タイトルへ戻る</button></div>`;
- state.resultReveal=false;screen.querySelector(".panel").onclick=e=>{if(e.target.id==="returnTitle")return;if(!state.resultReveal){state.resultReveal=true;$("returnTitle").classList.remove("hidden")}};$("returnTitle").onclick=e=>{e.stopPropagation();state.round=0;state.results=[];state.total=0;setPage("title")};
-}
-render();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let order=[],n=0,total=0,used=0,round=[],chosen={};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function showKid(){let k=order[n],g=gifts.find(x=>x.id===k.gift);used=0;$("progress").textContent=(n+1)+"人目";$("running").textContent="現在 "+total+"点";$("avatar").textContent=k.face;$("name").textContent=k.name;$("meta").innerHTML=`${k.age}歳・${k.sex}／${k.person}／趣味：${k.hobby}<br>家族：${k.family}　住まい：${k.home}　ペット：${k.pet}`;$("comment").textContent="家族からのひとこと："+k.comment;
+let pool=shuffle([...g.hints,...g.common]).slice(0,5);$("hints").innerHTML="";pool.forEach((t,i)=>{let b=document.createElement("button");b.className="hint";b.innerHTML=`<span class="cover">${i+1}　🎄 ヒントカードを開く</span><span class="txt">${t}</span>`;b.onclick=()=>{if(!b.classList.contains("open")){b.classList.add("open");used++}};$("hints").appendChild(b)});}
+function modal(){ $("overlay").classList.add("show") }function close(){ $("overlay").classList.remove("show") }
+function choices(title,desc,items,done){$("sheet").innerHTML=`<h2>${title}</h2><p class="sub">${desc}</p><div class="choices" id="choices"></div><div class="actions"><button class="back" id="cancel">閉じる</button><button class="next" id="go" disabled>次へ</button></div>`;let val=null;items.forEach(x=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="emoji">${x.emoji||"✨"}</span>${x.label}`;b.onclick=()=>{val=x.value;document.querySelectorAll(".choice").forEach(y=>y.classList.remove("selected"));b.classList.add("selected");$("go").disabled=false};$("choices").appendChild(b)});$("cancel").onclick=close;$("go").onclick=()=>{close();done(val)}}
+function category(){let cs=[...new Set(gifts.map(g=>g.cat))];choices("プレゼントのジャンルは？","カテゴリーを選ぼう",cs.map(c=>({label:c,value:c,emoji:"🎁"})),v=>{chosen.cat=v;item()})}
+function item(){let a=gifts.filter(g=>g.cat===chosen.cat);choices("何がほしい？","プレゼントを選ぼう",a.map(g=>({label:g.name,value:g.id,emoji:g.emoji})),v=>{chosen.gift=v;attr(0)})}
+function attr(i){let g=gifts.find(x=>x.id===chosen.gift),a=g.attrs[i];choices(a[0]+"は？","ぴったりのものを選ぼう",a[1].map(v=>({label:v,value:v})),v=>{chosen[i]=v;if(i===0)attr(1);else confirm()})}
+function confirm(){let g=gifts.find(x=>x.id===chosen.gift);$("sheet").innerHTML=`<h2>これに決める？</h2><div style="text-align:center;font-size:48px">${g.emoji}</div><p style="text-align:center;font-weight:900">${chosen[0]}の${g.name}・${chosen[1]}</p><div class="actions"><button class="back" id="edit">選び直す</button><button class="next" id="decide">これに決めた！</button></div>`;$("edit").onclick=()=>{close();category()};$("decide").onclick=()=>{close();score()};modal()}
+function score(){let k=order[n],g=gifts.find(x=>x.id===k.gift),ok=chosen.gift===g.id;let ai=g.attrs[0][1].indexOf(chosen[0]),bi=g.attrs[1][1].indexOf(chosen[1]);let pts=ok?70:0,lines=[`${g.name}：${ok?"+70":"0"}点`];if(ok){let a=ai===0,b=bi===0;pts+=(a?15:0)+(b?15:0);lines.push(`${g.attrs[0][0]}：${a?"+15":"0"}点`,`${g.attrs[1][0]}：${b?"+15":"0"}点`)}let bonus=[30,24,18,12,6,0][used];pts+=bonus;lines.push(`ヒントボーナス：+${bonus}点`);total+=pts;round.push(pts);$("sheet").innerHTML=`<div class="reaction">${ok?"😆":"😢"}</div><h2>${ok?"プレゼントを受け取ったよ！":"ちょっとちがったみたい…"}</h2><p style="text-align:center">本当は ${g.attrs[0][1][0]}の${g.name}・${g.attrs[1][1][0]} がほしかった！</p><div class="breakdown">${lines.join("<br>")}</div><div class="total">今回 ${pts}点</div><div class="actions"><button class="next" id="next">${n===4?"結果を見る":"次の子へ"}</button></div>`;$("next").onclick=()=>{close();if(n<4){n++;showKid()}else result()};modal()}
+function result(){let bands=[["見習い",0,199],["普通",200,299],["エリート",300,399],["トップ",400,479],["マスター",480,559],["レジェンド",560,619],["ゴッド",620,650]],r=bands.find(x=>total>=x[1]&&total<=x[2])[0];$("sheet").innerHTML=`<div class="reaction">🎅</div><h2 style="text-align:center">サンタ試験 結果発表！</h2><div class="total" style="font-size:34px">${r}</div><div class="total">${total} / 650点</div><div class="breakdown">${round.map((s,i)=>`${i+1}人目：${s}点`).join("<br>")}</div><div class="actions"><button class="next" id="again">もう一度あそぶ</button></div>`;$("again").onclick=()=>{close();start()};modal()}
+function start(){order=shuffle(kids);n=0;total=0;round=[];showKid()}
+$("answer").onclick=()=>{chosen={};category()};start();
+</script></body></html>

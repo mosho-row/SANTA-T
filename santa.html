@@ -67,7 +67,7 @@ h3{font-size:17px;margin-bottom:8px}
 .reaction-art{text-align:center;font-size:90px;margin:5px}
 .score-big{text-align:center;font-size:32px;font-weight:1000;color:var(--green)}
 .breakdown{background:#fff;border-radius:14px;padding:12px;line-height:1.9;font-size:13px;margin:12px 0}
-.result-rank{font-size:32px;color:var(--red);font-weight:1000;text-align:center}
+.rank-grade{font-size:46px;line-height:1;font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:2px 2px 0 #8c5b20;text-align:center;margin:8px 0}.result-rank{font-size:24px;color:var(--red);font-weight:1000;text-align:center;font-family:Georgia,"Yu Mincho",serif;letter-spacing:1px}
 .rank-santa{text-align:center;font-size:92px;margin:8px}
 .hidden{display:none!important}
 .progressbar{height:8px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0 13px}
@@ -81,7 +81,7 @@ h3{font-size:17px;margin-bottom:8px}
 </head>
 <body>
 <main id="app">
-  <div class="topline"><span class="pill" id="progress"></span></div>
+  <div class="topline hidden" id="topline"><span class="pill" id="progress"></span></div>
 
   <section class="screen active" id="titleScreen">
     <div class="hero">
@@ -168,11 +168,12 @@ h3{font-size:17px;margin-bottom:8px}
     <div class="panel center">
       <h2>サンタクロース試験 結果発表！</h2>
       <div class="rank-santa" id="rankSanta">🎅</div>
+      <div class="rank-grade" id="rankGrade"></div>
       <div class="result-rank" id="rankName"></div>
       <div class="score-big" id="finalScore">0 / 650点</div>
       <div class="breakdown" id="roundList"></div>
       
-      <button class="btn primary hidden" id="returnTitle">タイトルへ戻る</button>
+      <button class="btn primary" id="returnTitle">タイトルに戻る</button>
     </div>
   </section>
 </main>
@@ -184,24 +185,54 @@ h3{font-size:17px;margin-bottom:8px}
 const GIFT_DATA = [
  {id:"bicycle",name:"自転車",art:"🚲",attributes:[
    {id:"color",label:"色",type:"color",options:[{value:"赤",icon:"🟥"},{value:"青",icon:"🟦"},{value:"黄",icon:"🟨"}]},
-   {id:"type",label:"タイプ",type:"generic",options:[{value:"マウンテンタイプ",icon:"🚵"},{value:"街乗りタイプ",icon:"🚲"},{value:"スポーツタイプ",icon:"🚴"}]}
- ],hints:["今使っている自転車が少し小さくなってきたみたい。","家族とサイクリングに出かけることがあるよ。","自転車で今より遠くまで行ってみたいんだって。","友達が自転車に乗っているのを見ているよ。","大人用の自転車で練習することがあるみたい。"],events:["最近、家族と自転車で出かける話をしていたよ。","このごろ、自転車で行ってみたい場所があるみたい。"],hobby:["外遊び","スポーツ","自転車や乗り物"]},
+   {id:"style",label:"タイプ",type:"generic",options:[{value:"マウンテンタイプ",icon:"🚵"},{value:"街乗りタイプ",icon:"🚲"},{value:"スポーツタイプ",icon:"🚴"}]}
+ ],hints:["今使っている自転車が少し小さくなってきたみたい。","家族とサイクリングに出かけることがあるよ。","自転車で今より遠くまで行ってみたいんだって。","友達が自転車に乗っているのを見ているよ。","大人用の自転車で練習することがあるみたい。"],events:[
+ "この前、お父さんと自転車屋さんに入っていくのを見かけたよ。",
+ "最近、近所の公園まで自分で行ってみたいと言っているらしいよ。",
+ "お兄ちゃんが自転車に乗る練習をしているのを、ずっとうらやましそうに見ていたんだって。",
+ "家族で出かけたとき、自転車に乗っている人をよく目で追っていたよ。",
+ "この前、家にある自転車のサドルに座ってみていたらしいよ。"
+ ],hobby:["外遊び","スポーツ","自転車や乗り物"]},
  {id:"rc",name:"ラジコン",art:"🏎️",attributes:[
    {id:"color",label:"色",type:"color",options:[{value:"赤",icon:"🟥"},{value:"青",icon:"🟦"},{value:"黄",icon:"🟨"}]},
-   {id:"type",label:"タイプ",type:"generic",options:[{value:"スポーツカー",icon:"🏎️"},{value:"トラック",icon:"🚚"},{value:"オフロードカー",icon:"🚙"}]}
- ],hints:["車屋さんの前を通ると、車を眺めて立ち止まることがあるよ。","ミニカーを集めているみたい。","車のおもちゃを分解したり組み立てたりするのが好き。","車の動く仕組みに興味があるんだって。","ラジコンで遊んでいる友達がいるよ。"],events:["最近、車のおもちゃの動きについて話していたよ。","お店でラジコンを見かけて、じっくり眺めていたみたい。"],hobby:["乗り物","工作","おもちゃ"]},
+   {id:"model",label:"タイプ",type:"generic",options:[{value:"スポーツカー",icon:"🏎️"},{value:"トラック",icon:"🚚"},{value:"オフロードカー",icon:"🚙"}]}
+ ],hints:["車屋さんの前を通ると、車を眺めて立ち止まることがあるよ。","ミニカーを集めているみたい。","車のおもちゃを分解したり組み立てたりするのが好き。","車の動く仕組みに興味があるんだって。","ラジコンで遊んでいる友達がいるよ。"],events:[
+ "おもちゃ屋さんのラジコン売り場から、なかなか離れなかったんだって。",
+ "公園でラジコンを走らせている人を、ずっと見ていたよ。",
+ "友達が持っているラジコンを操作させてもらったらしいよ。",
+ "この前、テレビでラジコンのレースを見ていたんだって。",
+ "車のおもちゃを動かす仕組みについて、家族に質問していたよ。"
+ ],hobby:["乗り物","工作","おもちゃ"]},
  {id:"plush",name:"ぬいぐるみ",art:"🧸",attributes:[
    {id:"size",label:"大きさ",type:"size",options:[{value:"小さい",icon:"🐣"},{value:"普通",icon:"🐻"},{value:"大きい",icon:"🐼"}]},
    {id:"animal",label:"動物",type:"animal",options:[{value:"くま",icon:"🐻"},{value:"うさぎ",icon:"🐰"},{value:"ねこ",icon:"🐱"}]}
- ],hints:["ぬいぐるみと一緒に寝たいと思っているよ。","部屋にぬいぐるみを飾っているんだって。","動物のぬいぐるみを持っているよ。","ぬいぐるみを集めるのが好きみたい。","ぬいぐるみを抱っこするのが好きなんだって。"],events:["最近、好きな動物の話をよくしているよ。","お店でぬいぐるみを見て、気に入ったものがあったみたい。"],hobby:["動物","お絵かき","お人形遊び"]},
+ ],hints:["ぬいぐるみと一緒に寝たいと思っているよ。","部屋にぬいぐるみを飾っているんだって。","動物のぬいぐるみを持っているよ。","ぬいぐるみを集めるのが好きみたい。","ぬいぐるみを抱っこするのが好きなんだって。"],events:[
+ "動物園で見た動物のことを、帰ってからも何度も話していたよ。",
+ "お店で見かけたぬいぐるみを、何度も振り返って見ていたんだって。",
+ "寝るときに、そばに何か置いておきたいと言っているらしいよ。",
+ "友達の家に遊びに行ったとき、その子のぬいぐるみを抱っこしていたよ。",
+ "この前、家族にお気に入りのぬいぐるみを洗ってほしいと頼んでいたんだって。"
+ ],hobby:["動物","お絵かき","お人形遊び"]},
  {id:"encyclopedia",name:"図鑑",art:"📚",attributes:[
-   {id:"theme",label:"テーマ",type:"generic",options:[{value:"動物",icon:"🐾"},{value:"恐竜",icon:"🦖"},{value:"宇宙",icon:"🪐"}]},
-   {id:"difficulty",label:"難易度",type:"difficulty",options:[{value:"かんたん",icon:"⭐"},{value:"ふつう",icon:"⭐⭐"},{value:"くわしい",icon:"⭐⭐⭐"}]}
- ],hints:["家に図鑑が何冊かあるよ。","生き物の名前を調べることがあるんだって。","図鑑を見ながら絵を描くことがあるよ。","博物館の展示を見るのが好きみたい。","知らないことを調べるのが好きなんだって。"],events:["最近、気になったことを図鑑や本で調べていたよ。","出かけた先で見つけたものについて、帰ってから調べていたよ。"],hobby:["調べもの","動物・生き物","宇宙や恐竜"]},
+   {id:"size",label:"大きさ",type:"size",options:[{value:"小さい",icon:"📗"},{value:"普通",icon:"📘"},{value:"大きい",icon:"📙"}]},
+   {id:"theme",label:"テーマ",type:"generic",options:[{value:"動物",icon:"🐾"},{value:"恐竜",icon:"🦖"},{value:"宇宙",icon:"🪐"}]}
+ ],hints:["家に図鑑が何冊かあるよ。","生き物の名前を調べることがあるんだって。","図鑑を見ながら絵を描くことがあるよ。","博物館の展示を見るのが好きみたい。","知らないことを調べるのが好きなんだって。"],events:[
+ "学校で化石の話を聞いてから、ずっと気になっているみたいだよ。",
+ "公園で見つけた虫の名前を、家族に聞いていたんだって。",
+ "博物館に行ったとき、展示物の前からなかなか動かなかったよ。",
+ "この前、図書館で分厚い本をじっくり読んでいたらしいよ。",
+ "夜空に見えた星の名前を知りたがっていたんだって。"
+ ],hobby:["調べもの","動物・生き物","宇宙や恐竜"]},
  {id:"game",name:"ゲームソフト",art:"🎮",attributes:[
-   {id:"genre",label:"ジャンル",type:"generic",options:[{value:"冒険",icon:"🗺️"},{value:"レース",icon:"🏁"},{value:"パズル",icon:"🧩"}]},
-   {id:"difficulty",label:"難易度",type:"difficulty",options:[{value:"かんたん",icon:"⭐"},{value:"ふつう",icon:"⭐⭐"},{value:"むずかしい",icon:"⭐⭐⭐"}]}
- ],hints:["テレビや動画を見たり、ゲームで遊んだりするのが好き。","家にゲームソフトが何本かあるよ。","兄弟とテレビゲームで遊ぶことがあるんだって。","友達とゲームの話をすることが多いよ。","ゲームのキャラクターが描かれた文房具を持っているよ。"],events:["最近、友達とゲームの話を楽しそうにしていたよ。","このごろ、遊んでみたいゲームの話をしていたよ。"],hobby:["ゲーム","パズル","友達と遊ぶこと"]}
+   {id:"play",label:"遊び方",type:"generic",options:[{value:"1人で遊ぶ",icon:"🧍"},{value:"対戦して遊ぶ",icon:"⚔️"},{value:"協力して遊ぶ",icon:"🤝"}]},
+   {id:"genre",label:"ジャンル",type:"generic",options:[{value:"冒険",icon:"🗺️"},{value:"レース",icon:"🏁"},{value:"パズル",icon:"🧩"}]}
+ ],hints:["テレビや動画を見たり、ゲームで遊んだりするのが好き。","家にゲームソフトが何本かあるよ。","兄弟とテレビゲームで遊ぶことがあるんだって。","友達とゲームの話をすることが多いよ。","ゲームのキャラクターが描かれた文房具を持っているよ。"],events:[
+ "友達の家で遊んだゲームが忘れられないと話していたよ。",
+ "この前、ゲーム売り場で気になるソフトを見つけたらしいよ。",
+ "友達とゲームの対戦をして、負けたのが悔しかったんだって。",
+ "家族にゲームをしているところを見せたくて、何度も呼んでいたよ。",
+ "最近、友達との会話でゲームの登場人物の名前がよく出てくるみたい。"
+ ],hobby:["ゲーム","パズル","友達と遊ぶこと"]}
 ];
 
 const COMMON_HINTS = [
@@ -245,15 +276,47 @@ const FAMILIES=["両親・兄","両親・姉","両親・弟","両親・妹","母
 const HOMES=["一戸建て","マンション","団地","アパート"];
 const PETS=["なし","犬","猫","魚","小鳥"];
 const FACES={boy:["👦","🧒","👦🏻"],girl:["👧","👧🏻","🧒"]};
+const ATTRIBUTE_HINTS = {
+ bicycle:[
+  {"赤":["赤い色の自転車を見て、気に入った様子だったよ。","赤い自転車が目に入ると、何度も振り返っていたんだって。"],"青":["青い色の自転車を見て、気に入った様子だったよ。","青い自転車の写真をじっくり見ていたらしいよ。"],"黄":["黄色い自転車を見て、気に入った様子だったよ。","黄色の自転車が並んでいるところで足を止めていたよ。"]},
+  {"マウンテンタイプ":["でこぼこした道でも走れる自転車の話をしていたよ。","山道を走る自転車の映像を楽しそうに見ていたんだって。"],"街乗りタイプ":["近所へのお出かけに使いやすい自転車を見ていたんだって。","買い物などに使う自転車の話をしていたよ。"],"スポーツタイプ":["速く走れそうな自転車に目を輝かせていたよ。","競技用の自転車を見て、かっこいいと言っていたんだって。"]}
+ ],
+ rc:[
+  {"赤":["赤いボディのラジコンをじっと見ていたよ。","赤い車体のラジコンが気になっていたみたい。"],"青":["青いボディのラジコンをじっと見ていたよ。","青いラジコンを見つけて、手に取ろうとしていたよ。"],"黄":["黄色いボディのラジコンをじっと見ていたよ。","黄色の車体が目立つラジコンを見ていたんだって。"]},
+  {"スポーツカー":["低くて速そうな車のラジコンが気になっていたみたい。","スポーツカー型のラジコンを見て、かっこいいと言っていたよ。"],"トラック":["荷物を運ぶ車のラジコンを見ていたんだって。","大きな荷台がついたラジコンを気にしていたよ。"],"オフロードカー":["でこぼこ道を走れそうなラジコンに興味を示していたよ。","荒れた道を走る車のラジコン映像を見ていたんだって。"]}
+ ],
+ plush:[
+  {"小さい":["手のひらに乗るくらいのぬいぐるみを見ていたよ。","小さくて持ち運びやすそうなぬいぐるみを選んでいたんだって。"],"普通":["抱っこしやすそうな大きさのぬいぐるみが気になっていたんだって。","腕に抱えられるくらいのぬいぐるみを見ていたよ。"],"大きい":["大きくて存在感のあるぬいぐるみを見ていたよ。","大きなぬいぐるみの前で、サイズを比べていたんだって。"]},
+  {"くま":["くまのぬいぐるみを見て、かわいいと言っていたよ。","くまの形をしたぬいぐるみを気にしていたんだって。"],"うさぎ":["長い耳のうさぎのぬいぐるみを気にしていたんだって。","うさぎのぬいぐるみを見つけて、近くで眺めていたよ。"],"ねこ":["ねこのぬいぐるみを見つけて、立ち止まっていたよ。","ねこの形をしたぬいぐるみを手に取っていたんだって。"]}
+ ],
+ encyclopedia:[
+  {"小さい":["持ち歩きやすそうな小さめの本を手に取っていたよ。","小さな本をカバンに入れようとしていたんだって。"],"普通":["読みやすい大きさの本をじっくり見ていたんだって。","机の上で開きやすそうな本を見比べていたよ。"],"大きい":["大きな写真や絵が載った本を見ていたよ。","大判の本を両手で開いて、じっくり眺めていたんだって。"]},
+  {"動物":["動物の写真が載った本を探していたみたい。","動物の名前がたくさん載っている本を見ていたよ。"],"恐竜":["恐竜の骨や化石の本を気にしていたよ。","恐竜の大きさを比べるページをじっと見ていたんだって。"],"宇宙":["星や惑星の写真が載った本を見ていたんだって。","月や惑星について書かれたページを開いていたよ。"]}
+ ],
+ game:[
+  {"1人で遊ぶ":["自分のペースで進められる遊びの話をしていたよ。","一人でじっくり遊べるゲームを探していたんだって。"],"対戦して遊ぶ":["友達と勝ち負けを競う遊びの話をしていたんだって。","誰かと競い合うゲームの映像を見ていたよ。"],"協力して遊ぶ":["誰かと力を合わせて進める遊びに興味があるみたい。","友達と一緒にクリアするゲームの話をしていたよ。"]},
+  {"冒険":["知らない場所を探検するようなゲームの話をしていたよ。","宝物を探すゲームの映像を楽しそうに見ていたんだって。"],"レース":["車や乗り物で順位を競うゲームが気になっていたんだって。","ゴールを目指して走るゲームの話をしていたよ。"],"パズル":["形や順番を考えて解くゲームを見ていたよ。","同じ形をそろえたり組み合わせたりするゲームを見ていたんだって。"]}
+ ]
+};
+function buildHintSet(gift,attrs){
+ const commonPool=COMMON_HINTS.filter(h=>h.targets.includes(gift.id)).map(h=>h.text);
+ const sources=[commonPool,gift.hints,ATTRIBUTE_HINTS[gift.id][0][attrs[0]],ATTRIBUTE_HINTS[gift.id][1][attrs[1]]];
+ const selected=sources.map(pool=>pick(pool));
+ const extraSource=pick(sources);
+ const extraOptions=extraSource.filter(h=>!selected.includes(h));
+ selected.push(pick(extraOptions));
+ return shuffle(selected);
+}
+
 const HINT_BONUS=[30,24,18,12,6,0];
 const RANKS=[
- {name:"見習い",min:0,max:199,face:"🎅🏻"},
- {name:"普通のサンタクロース",min:200,max:299,face:"🎅"},
- {name:"エリート",min:300,max:399,face:"🎅✨"},
- {name:"トップ",min:400,max:479,face:"🎅🌟"},
- {name:"マスター",min:480,max:559,face:"🎅🎄"},
- {name:"レジェンド",min:560,max:619,face:"🎅👑"},
- {name:"サンタクロースゴッド",min:620,max:650,face:"🎅✨👑"}
+ {grade:"D",name:"見習いサンタクロース",min:0,max:199,face:"🎅🏻"},
+ {grade:"C",name:"普通のサンタクロース",min:200,max:299,face:"🎅"},
+ {grade:"B",name:"エリートサンタクロース",min:300,max:399,face:"🎅✨"},
+ {grade:"A",name:"トップサンタクロース",min:400,max:479,face:"🎅🌟"},
+ {grade:"S",name:"マスターサンタクロース",min:480,max:559,face:"🎅🎄"},
+ {grade:"SS",name:"レジェンドサンタクロース",min:560,max:619,face:"🎅👑"},
+ {grade:"SSS",name:"サンタクロースゴッド",min:620,max:650,face:"🎅✨👑"}
 ];
 
 const state={screen:"titleScreen",introPage:0,kids:[],kidIndex:0,total:0,roundScores:[],opened:0,target:null,selection:{gift:null,attrs:[]},step:0,selectedValue:null};
@@ -262,8 +325,9 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));state.screen=id;updateTop()}
 function updateTop(){
-
- $("progress").textContent=state.screen==="titleScreen"?"クリスマス試験":state.screen==="introScreen"?"試験の説明":state.screen==="resultScreen"?"結果発表":`${state.kidIndex+1}人目 / 5人`;
+ const show=["kidScreen","selectScreen","confirmScreen","reactionScreen"].includes(state.screen);
+ $("progress").textContent=show?`${state.kidIndex+1}人目`:"";
+ $("topline").classList.toggle("hidden",!show);
 }
 function createKid(){
  const gift=pick(GIFT_DATA),gender=Math.random()<.5?"boy":"girl";
@@ -291,7 +355,7 @@ function showKid(){
  const gender=kid.gender==="boy"?"男の子":"女の子";
  $("kidMeta").innerHTML=`${kid.age}歳・${gender}<br>${kid.personality}／趣味：${kid.hobby}<br>家族：${kid.family}<br>住まい：${kid.home}／ペット：${kid.pet}`;
  $("kidEvent").textContent=kid.event;
- const pool=shuffle(gift.hints).slice(0,5);
+ const pool=buildHintSet(gift,kid.attrs);
  $("hintRow").innerHTML="";
  pool.forEach((hint,i)=>{
   const b=document.createElement("button");b.className="hint-card";b.type="button";
@@ -345,9 +409,11 @@ function calculateScore(){
  const points=bodyPts+aPts+bPts+bonus;
  state.total+=points;state.roundScores.push(points);
  const exact=bodyOK&&aOK&&bOK, close=bodyOK&&(aOK||bOK);
- $("reactionFace").textContent=exact?"😆":close?"😊":bodyOK?"🤔":"😢";
- $("reactionTitle").textContent=exact?"大正解！":close?"正解！":bodyOK?"おしい！":"不正解";
- $("reactionMessage").textContent=exact?"欲しかったプレゼントをぴったり当てたよ！":close?"プレゼント本体と属性をかなり当てられたよ！":bodyOK?"本体は正解！属性が少し違ったみたい。":"本当は別のプレゼントが欲しかったみたい。";
+ const tier=exact?0:close?1:bodyOK?2:3;
+ const childComments=["やったー！ありがとう！！","ありがとう！こういうの欲しかったの！","…ありがと…","こんなの欲しく無いよぉ…"];
+ $("reactionFace").textContent=["😆","😊","😕","😢"][tier];
+ $("reactionTitle").textContent=["大正解!!","正解!","おしい!","不正解"][tier];
+ $("reactionMessage").textContent=childComments[tier];
  const attrNames=target.gift.attributes;
  $("scoreBreakdown").innerHTML=`プレゼント本体：${bodyPts}点<br>${attrNames[0].label}：${aPts}点<br>${attrNames[1].label}：${bPts}点<br>ヒントボーナス：${bonus}点<br><hr>本当の希望：${target.gift.name}・${target.attrs[0]}・${target.attrs[1]}`;
  $("roundScore").textContent=`今回 ${points}点`;
@@ -357,9 +423,9 @@ function calculateScore(){
 }
 function showResult(){
  const rank=RANKS.find(r=>state.total>=r.min&&state.total<=r.max)||RANKS[0];
- $("rankSanta").textContent=rank.face;$("rankName").textContent=rank.name;$("finalScore").textContent=`${state.total} / 650点`;
+ $("rankSanta").textContent=rank.face;$("rankGrade").textContent=rank.grade;$("rankName").textContent=rank.name;$("finalScore").textContent=`${state.total} / 650点`;
  $("roundList").innerHTML=state.roundScores.map((v,i)=>`${i+1}人目：${v}点`).join("<br>");
- $("returnTitle").classList.add("hidden");showScreen("resultScreen");
+ $("returnTitle").classList.remove("hidden");showScreen("resultScreen");
 }
 $("startBtn").addEventListener("click",startGame);
 $("introNext").addEventListener("click",()=>{if(state.introPage===0){state.introPage=1;renderIntro()}else showKid()});
@@ -371,7 +437,7 @@ $("reviseBtn").addEventListener("click",()=>{state.step=0;renderSelection();show
 $("nextKidBtn").addEventListener("click",()=>{if(state.kidIndex<4){state.kidIndex++;showKid()}else showResult()});
 
 $("returnTitle").classList.remove("hidden");
-$("returnTitle").addEventListener("click",()=>{showScreen("titleScreen")});
+$("returnTitle").addEventListener("click",()=>{state.kidIndex=0;state.total=0;state.roundScores=[];showScreen("titleScreen")});
 const settingIds=["bgmToggle","bgmVolume","seToggle","seVolume"];
 const settingDefaults={bgmToggle:false,bgmVolume:35,seToggle:true,seVolume:70};
 settingIds.forEach(id=>{

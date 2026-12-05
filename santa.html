@@ -75,6 +75,8 @@ h3{font-size:17px;margin-bottom:8px}
 @media(max-width:380px){#app{padding:10px}.panel{padding:12px}.profile-grid{grid-template-columns:92px 1fr}.child-art{height:108px;font-size:70px}.hint-row{gap:4px}.hint-card{min-height:96px;font-size:10px}.hint-card .hint-text{font-size:10px}.option{min-height:100px}}
 .setting-line{display:flex;align-items:center;gap:10px;margin:12px 0;font-weight:700}
 .setting-line input[type=range]{flex:1}
+.test-input{width:100%;font:inherit;font-size:28px;font-weight:900;text-align:center;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.test-note{font-size:12px;color:var(--muted);line-height:1.6;text-align:center}
 .hidden{display:none!important}
 @media(max-width:420px){.hint-row{gap:6px}.hint-card{min-width:0}}
 </style>
@@ -86,7 +88,7 @@ h3{font-size:17px;margin-bottom:8px}
   <section class="screen active" id="titleScreen">
     <div class="hero">
       <div>
-        <div class="santa">🎅</div>
+        <div class="santa" id="secretSanta" role="button" aria-label="サンタクロース">🎅</div>
         <h1>ひらめけ！<br>サンタ</h1>
         <div class="subtitle">目指せレジェンドサンタ</div>
         <p class="lead" style="margin-top:18px">子どもたちの欲しいプレゼントを<br>ひらめいて当てよう！</p>
@@ -102,6 +104,19 @@ h3{font-size:17px;margin-bottom:8px}
       <label class="setting-line"><input type="range" id="seVolume" min="0" max="100" value="70"> 効果音音量</label>
     </div>
     <p class="small center" style="margin-top:10px">5人の子どもたちのプレゼントを当てるサンタクロース試験だよ。</p>
+  </section>
+
+  <section class="screen" id="testScreen">
+    <div class="panel center">
+      <h2>制作テスト</h2>
+      <p class="lead">確認したい合計点を入力してね。</p>
+      <input class="test-input" id="testScoreInput" type="number" inputmode="numeric" min="0" max="650" step="1" value="650" aria-label="テスト用合計点">
+      <p class="test-note">0〜650点。入力した点数に対応するランクの結果画面を表示するよ。<br>通常プレイのスコアや記録には影響しないよ。</p>
+    </div>
+    <div class="selection-footer">
+      <button class="btn primary" id="testGoBtn">この点数で結果を見る</button>
+      <button class="btn light" id="testCancelBtn">タイトルに戻る</button>
+    </div>
   </section>
 
   <section class="screen" id="introScreen">
@@ -166,7 +181,7 @@ h3{font-size:17px;margin-bottom:8px}
 
   <section class="screen" id="resultScreen">
     <div class="panel center">
-      <h2>サンタクロース試験 結果発表！</h2>
+      <h2 id="resultHeading">サンタクロース試験 結果発表！</h2>
       <div class="rank-santa" id="rankSanta">🎅</div>
       <div class="rank-grade" id="rankGrade"></div>
       <div class="result-rank" id="rankName"></div>
@@ -298,14 +313,79 @@ const ATTRIBUTE_HINTS = {
   {"冒険":["知らない場所を探検するようなゲームの話をしていたよ。","宝物を探すゲームの映像を楽しそうに見ていたんだって。"],"レース":["車や乗り物で順位を競うゲームが気になっていたんだって。","ゴールを目指して走るゲームの話をしていたよ。"],"パズル":["形や順番を考えて解くゲームを見ていたよ。","同じ形をそろえたり組み合わせたりするゲームを見ていたんだって。"]}
  ]
 };
+function getCompatibleCommonHints(gift,attrs){
+ let pool=COMMON_HINTS.filter(h=>h.targets.includes(gift.id));
+ // ゲームソフトは遊び方の正解に合わない共通ヒントを除外する。
+ if(gift.id==="game"){
+  const play=attrs[0];
+  pool=pool.filter(h=>{
+   if(h.text==="一人で楽しむ") return play==="1人で遊ぶ";
+   if(h.text==="友達と勝負したりするのが好き") return play==="対戦して遊ぶ";
+   if(h.text==="家族や友達と一緒に楽しめる") return play!=="1人で遊ぶ";
+   return true;
+  });
+ }
+ return pool.map(h=>h.text);
+}
 function buildHintSet(gift,attrs){
- const commonPool=COMMON_HINTS.filter(h=>h.targets.includes(gift.id)).map(h=>h.text);
+ const commonPool=getCompatibleCommonHints(gift,attrs);
  const sources=[commonPool,gift.hints,ATTRIBUTE_HINTS[gift.id][0][attrs[0]],ATTRIBUTE_HINTS[gift.id][1][attrs[1]]];
+ // 4分類から最低1枚ずつ選び、残り1枚は候補のある分類から追加する。
  const selected=sources.map(pool=>pick(pool));
- const extraSource=pick(sources);
- const extraOptions=extraSource.filter(h=>!selected.includes(h));
- selected.push(pick(extraOptions));
+ const extraSources=sources.map((pool,i)=>pool.filter(h=>!selected.includes(h))).filter(pool=>pool.length);
+ selected.push(pick(pick(extraSources)));
  return shuffle(selected);
+}
+function selectRecentEvent(gift,attrs){
+ // 正解の本体と属性が確定した後に、属性と矛盾しない出来事を選ぶ。
+ if(gift.id==="encyclopedia"){
+  const theme=attrs[1];
+  const events={
+   "動物":["公園で見つけた虫の名前を、家族に聞いていたんだって。","動物園に行ったあと、見た動物の名前を調べたがっていたよ。","動物の写真が載った本を、じっくり見ていたらしいよ。"],
+   "恐竜":["学校で化石の話を聞いてから、ずっと気になっているみたいだよ。","博物館で恐竜の骨の展示を、長い時間見ていたんだって。","恐竜の名前や大きさを家族に質問していたよ。"],
+   "宇宙":["夜空に見えた星の名前を知りたがっていたんだって。","月や惑星の写真を見て、家族にいろいろ質問していたよ。","宇宙やロケットの展示を、じっくり見ていたらしいよ。"]
+  };
+  return pick(events[theme]||gift.events);
+ }
+ if(gift.id==="bicycle"){
+  const style=attrs[1];
+  const events={
+   "マウンテンタイプ":["でこぼこした道を走る自転車の映像を、何度も見ていたんだって。","山道を自転車で走る話を、家族にしていたよ。"],
+   "街乗りタイプ":["近所へのお出かけに便利な自転車を見ていたらしいよ。","買い物や公園に自転車で行く話をしていたんだって。"],
+   "スポーツタイプ":["速く走る自転車の映像を、楽しそうに見ていたよ。","自転車のレースやスポーツ走行の話をしていたんだって。"]
+  };
+  return pick(events[style]||gift.events);
+ }
+ if(gift.id==="rc"){
+  const model=attrs[1];
+  const events={
+   "スポーツカー":["スポーツカーの形をしたラジコンが走る映像を見ていたよ。","速そうな車のラジコンについて、家族に話していたんだって。"],
+   "トラック":["荷物を運ぶトラックのラジコンを、じっくり見ていたらしいよ。","トラック型のおもちゃが動く仕組みを気にしていたよ。"],
+   "オフロードカー":["でこぼこ道を走るラジコンの映像を見ていたんだって。","オフロードを走る車のおもちゃの話をしていたよ。"]
+  };
+  return pick(events[model]||gift.events);
+ }
+ if(gift.id==="game"){
+  const play=attrs[0],genre=attrs[1];
+  const genreNames={"冒険":"冒険ゲーム","レース":"レースゲーム","パズル":"パズルゲーム"};
+  const activity={
+   "1人で遊ぶ":{"冒険":"一人で冒険ゲームの世界を探検するのを楽しんでいたよ。","レース":"一人でレースゲームのコースに挑戦していたんだって。","パズル":"一人でパズルゲームをじっくり考えて解いていたよ。"},
+   "対戦して遊ぶ":{"冒険":"友達と冒険ゲームの対戦モードで勝負した話をしていたよ。","レース":"友達とレースゲームで順位を競った話をしていたんだって。","パズル":"友達とパズルゲームのスコアを競っていたよ。"},
+   "協力して遊ぶ":{"冒険":"友達と協力して冒険ゲームを進めた話をしていたよ。","レース":"友達とチームでレースゲームに挑戦していたんだって。","パズル":"家族と協力してパズルゲームを解いていたよ。"}
+  };
+  return activity[play]?.[genre] || `${genreNames[genre]||"ゲーム"}の話を楽しそうにしていたよ。`;
+ }
+ if(gift.id==="plush"){
+  const animal=attrs[1];
+  const events={
+   "くま":["くまのぬいぐるみを見つけて、何度も振り返っていたんだって。","くまのぬいぐるみを抱っこして、うれしそうにしていたよ。"],
+   "うさぎ":["うさぎのぬいぐるみを見つけて、近くで眺めていたよ。","長い耳のうさぎのぬいぐるみを気にしていたんだって。"],
+   "ねこ":["ねこのぬいぐるみを見つけて、立ち止まっていたよ。","ねこのぬいぐるみを抱っこして、うれしそうにしていたんだって。"]
+  };
+  return pick(events[animal]||gift.events);
+ }
+ // 他のプレゼントは、既存の本体別候補から属性決定後に選ぶ。
+ return pick(gift.events);
 }
 
 const HINT_BONUS=[30,24,18,12,6,0];
@@ -319,7 +399,8 @@ const RANKS=[
  {grade:"SSS",name:"サンタクロースゴッド",min:620,max:650,face:"🎅✨👑"}
 ];
 
-const state={screen:"titleScreen",introPage:0,kids:[],kidIndex:0,total:0,roundScores:[],opened:0,target:null,selection:{gift:null,attrs:[]},step:0,selectedValue:null};
+const state={screen:"titleScreen",introPage:0,kids:[],kidIndex:0,total:0,roundScores:[],opened:0,target:null,selection:{gift:null,attrs:[]},step:0,selectedValue:null,testMode:false};
+let secretTapCount=0;
 const $=id=>document.getElementById(id);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
@@ -332,10 +413,11 @@ function updateTop(){
 function createKid(){
  const gift=pick(GIFT_DATA),gender=Math.random()<.5?"boy":"girl";
  const attrs=gift.attributes.map(a=>pick(a.options).value);
- return {name:pick(NAME_POOLS[gender]),age:7+Math.floor(Math.random()*5),gender,personality:pick(PERSONALITIES),hobby:pick(gift.hobby),family:pick(FAMILIES),home:pick(HOMES),pet:pick(PETS),face:pick(FACES[gender]),event:pick(gift.events),giftId:gift.id,attrs};
+ const event=selectRecentEvent(gift,attrs);
+ return {name:pick(NAME_POOLS[gender]),age:7+Math.floor(Math.random()*5),gender,personality:pick(PERSONALITIES),hobby:pick(gift.hobby),family:pick(FAMILIES),home:pick(HOMES),pet:pick(PETS),face:pick(FACES[gender]),event,giftId:gift.id,attrs};
 }
 function startGame(){
- state.kids=Array.from({length:5},createKid);state.kidIndex=0;state.total=0;state.roundScores=[];state.introPage=0;
+ state.testMode=false;state.kids=Array.from({length:5},createKid);state.kidIndex=0;state.total=0;state.roundScores=[];state.introPage=0;
  renderIntro();showScreen("introScreen");
 }
 function renderIntro(){
@@ -421,10 +503,11 @@ function calculateScore(){
 
  showScreen("reactionScreen");
 }
-function showResult(){
+function showResult(testMode=false){
  const rank=RANKS.find(r=>state.total>=r.min&&state.total<=r.max)||RANKS[0];
  $("rankSanta").textContent=rank.face;$("rankGrade").textContent=rank.grade;$("rankName").textContent=rank.name;$("finalScore").textContent=`${state.total} / 650点`;
- $("roundList").innerHTML=state.roundScores.map((v,i)=>`${i+1}人目：${v}点`).join("<br>");
+ $("resultHeading").textContent=testMode?"制作テスト結果":"サンタクロース試験 結果発表！";
+ $("roundList").innerHTML=testMode?"テスト用の点数で表示中。通常プレイの記録には反映されません。":state.roundScores.map((v,i)=>`${i+1}人目：${v}点`).join("<br>");
  $("returnTitle").classList.remove("hidden");showScreen("resultScreen");
 }
 $("startBtn").addEventListener("click",startGame);
@@ -437,7 +520,7 @@ $("reviseBtn").addEventListener("click",()=>{state.step=0;renderSelection();show
 $("nextKidBtn").addEventListener("click",()=>{if(state.kidIndex<4){state.kidIndex++;showKid()}else showResult()});
 
 $("returnTitle").classList.remove("hidden");
-$("returnTitle").addEventListener("click",()=>{state.kidIndex=0;state.total=0;state.roundScores=[];showScreen("titleScreen")});
+$("returnTitle").addEventListener("click",()=>{state.kidIndex=0;state.total=0;state.roundScores=[];state.testMode=false;showScreen("titleScreen")});
 const settingIds=["bgmToggle","bgmVolume","seToggle","seVolume"];
 const settingDefaults={bgmToggle:false,bgmVolume:35,seToggle:true,seVolume:70};
 settingIds.forEach(id=>{
@@ -446,6 +529,20 @@ settingIds.forEach(id=>{
  el.addEventListener("input",()=>localStorage.setItem("santa_"+id,el.type==="checkbox"?String(el.checked):el.value));
 });
 $("settingsBtn").addEventListener("click",()=> $("settingsPanel").classList.toggle("hidden"));
+// タイトル画面のサンタを60回タップすると制作テスト画面を開く。
+$("secretSanta").addEventListener("click",()=>{
+ if(state.screen!=="titleScreen")return;
+ secretTapCount++;
+ if(secretTapCount>=60){secretTapCount=0;$("testScoreInput").value="650";state.testMode=true;showScreen("testScreen");}
+});
+$("testGoBtn").addEventListener("click",()=>{
+ const raw=$("testScoreInput").value;
+ if(raw===""||!Number.isFinite(Number(raw))){alert("0〜650の点数を入力してね。");return;}
+ const score=Math.trunc(Number(raw));
+ if(score<0||score>650){alert("点数は0〜650の範囲で入力してね。");return;}
+ state.total=score;state.roundScores=[];state.kidIndex=0;state.testMode=true;showResult(true);
+});
+$("testCancelBtn").addEventListener("click",()=>{state.testMode=false;state.total=0;state.roundScores=[];showScreen("titleScreen")});
 updateTop();
 </script>
 </body>

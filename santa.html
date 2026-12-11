@@ -34,8 +34,8 @@ h3{font-size:17px;margin-bottom:8px}
 .small{font-size:12px;color:var(--muted);line-height:1.65}
 .intro-page{min-height:48svh;display:flex;flex-direction:column;justify-content:center}
 .intro-mark{font-size:62px;text-align:center;margin:10px}
-.profile-grid{display:grid;grid-template-columns:112px 1fr;gap:13px;align-items:center}
-.child-art{height:126px;border-radius:18px;background:#fce7d9;display:grid;place-items:center;font-size:82px;border:2px solid #f3d3c1;overflow:hidden;position:relative}.child-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.48);transform-origin:top center}.child-art .child-loading{font-size:12px;color:var(--muted);transform:none}
+.profile-grid{display:grid;grid-template-columns:142px minmax(0,1fr);gap:13px;align-items:center}
+.child-art{height:190px;border-radius:18px;background:#fce7d9;display:grid;place-items:center;font-size:82px;border:2px solid #f3d3c1;overflow:hidden;position:relative}.child-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;transform:none}.child-art .child-loading{font-size:12px;color:var(--muted);transform:none}
 .child-name{font-size:24px;color:var(--red);font-weight:1000}
 .meta{font-size:12px;line-height:1.8;color:var(--muted)}
 .event{background:#fff3d9;border:1px dashed #e3bd6b;border-radius:13px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:12px}
@@ -72,7 +72,7 @@ h3{font-size:17px;margin-bottom:8px}
 .hidden{display:none!important}
 .progressbar{height:8px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0 13px}
 .progressbar span{display:block;height:100%;background:var(--green);width:20%;transition:width .25s}
-@media(max-width:380px){#app{padding:10px}.panel{padding:12px}.profile-grid{grid-template-columns:92px 1fr}.child-art{height:108px;font-size:70px}.hint-row{gap:4px}.hint-card{min-height:96px;font-size:10px}.hint-card .hint-text{font-size:10px}.option{min-height:100px}}
+@media(max-width:380px){#app{padding:10px}.panel{padding:12px}.profile-grid{grid-template-columns:120px minmax(0,1fr)}.child-art{height:160px;font-size:70px}.hint-row{gap:4px}.hint-card{min-height:96px;font-size:10px}.hint-card .hint-text{font-size:10px}.option{min-height:100px}}
 .setting-line{display:flex;align-items:center;gap:10px;margin:12px 0;font-weight:700}
 .setting-line input[type=range]{flex:1}
 .test-input{width:100%;font:inherit;font-size:28px;font-weight:900;text-align:center;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff}
@@ -325,11 +325,17 @@ function getCompatibleCommonHints(gift,attrs){
    return true;
   });
  }
+ if(gift.id==="encyclopedia" && attrs[1]!=="動物"){
+  pool=pool.filter(h=>h.text!=="動物や生き物に関するものが気になる");
+ }
  return pool.map(h=>h.text);
 }
 function buildHintSet(gift,attrs){
  const commonPool=getCompatibleCommonHints(gift,attrs);
- const sources=[commonPool,gift.hints,ATTRIBUTE_HINTS[gift.id][0][attrs[0]],ATTRIBUTE_HINTS[gift.id][1][attrs[1]]];
+ // 図鑑の一般ヒントから、選ばれたテーマと別分野を連想させる文を除外する。
+ let bodyHints=gift.hints;
+ if(gift.id==="encyclopedia") bodyHints=["家に図鑑が何冊かあるよ。","図鑑を見ながら絵を描くことがあるよ。","知らないことを調べるのが好きなんだって。"];
+ const sources=[commonPool,bodyHints,ATTRIBUTE_HINTS[gift.id][0][attrs[0]],ATTRIBUTE_HINTS[gift.id][1][attrs[1]]];
  // 4分類から最低1枚ずつ選び、残り1枚は候補のある分類から追加する。
  const selected=sources.map(pool=>pick(pool));
  const extraSources=sources.map((pool,i)=>pool.filter(h=>!selected.includes(h))).filter(pool=>pool.length);
@@ -442,7 +448,10 @@ function createKid(){
  const colorAttr=gift.attributes.find(a=>a.id==="color");
  const shirtColor=colorAttr&&Math.random()<0.75?attrs[gift.attributes.indexOf(colorAttr)]:pick(SHIRT_COLOR_NAMES);
  const event=selectRecentEvent(gift,attrs);
- return {assetId,shirtColor,name:pick(NAME_POOLS[gender]),age:7+Math.floor(Math.random()*5),gender,personality:pick(PERSONALITIES),hobby:pick(gift.hobby),family:pick(FAMILIES),home:pick(HOMES),pet:pick(PETS),face:pick(FACES[gender]),event,giftId:gift.id,attrs};
+ // 図鑑はテーマ属性とプロフィールの趣味・出来事を必ず一致させる。
+ const encyclopediaHobby={"動物":"動物・生き物","恐竜":"恐竜","宇宙":"宇宙・星空"};
+ const hobby=gift.id==="encyclopedia"?(encyclopediaHobby[attrs[1]]||"調べもの"):pick(gift.hobby);
+ return {assetId,shirtColor,name:pick(NAME_POOLS[gender]),age:7+Math.floor(Math.random()*5),gender,personality:pick(PERSONALITIES),hobby,family:pick(FAMILIES),home:pick(HOMES),pet:pick(PETS),face:pick(FACES[gender]),event,giftId:gift.id,attrs};
 }
 function startGame(){
  state.testMode=false;childAssetPool=shuffle([1,2,3,4,5,6,7,8]);state.kids=Array.from({length:5},createKid);state.kidIndex=0;state.total=0;state.roundScores=[];state.introPage=0;

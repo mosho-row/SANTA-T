@@ -503,7 +503,7 @@ function renderIntro(){
  const guide=state.introPage===2;
  if(guide){
   $("introContent").className="panel intro-page howto-page";
-  $("introContent").innerHTML=`<div class="howto-kicker">HOW TO PLAY</div><h2 class="howto-title">遊びかた</h2><ul class="howto-list"><li><span class="howto-num">1</span><span><b>プロフィールをチェック</b><br>子どもの好きなことや「最近のできごと」から、欲しいプレゼントを推理しよう。</span></li><li><span class="howto-num">2</span><span><b>ヒントカードを開く</b><br>カードを開くと、プレゼントのヒントが読めるよ。開くたびに減点されるので慎重に！</span></li><li><span class="howto-num">3</span><span><b>プレゼントを選ぶ</b><br>本体と2つの属性を選んで、その子への回答を決定しよう。</span></li><li><span class="howto-num">4</span><span><b>5人全員にプレゼント</b><br>できるだけ少ないヒントで、全員のプレゼントを正解させて高得点を目指そう。</span></li></ul><div class="howto-tip">💡 ヒントを使うか、プロフィールから推理するかが高得点のカギだよ！</div>`;
+  $("introContent").innerHTML=`<div class="howto-kicker">HOW TO PLAY</div><h2 class="howto-title">遊びかた</h2><ul class="howto-list"><li><span class="howto-num">1</span><span><b>プロフィールをチェック</b><br>子どもの好きなことや「最近のできごと」から、欲しいプレゼントを推理しよう。</span></li><li><span class="howto-num">2</span><span><b>ヒントカードを開く</b><br>カードを開くと、プレゼントのヒントが読めるよ。開くたびに減点されるので慎重に！</span></li><li><span class="howto-num">3</span><span><b>プレゼントを選ぶ</b><br>本体と2つの属性を選んで、その子への回答を決定しよう。</span></li><li><span class="howto-num">4</span><span><b>5人全員にプレゼント</b><br>できるだけ少ないヒントで、全員のプレゼントを正解させて高得点を目指そう。</span></li></ul>`;
  }else{
   $("introContent").className="panel intro-page";
   $("introContent").innerHTML=`<div class="intro-mark">${p.art}</div><h2 class="center">${p.title}</h2>${p.text.map(t=>`<p class="lead center">${t}</p>`).join("")}`;

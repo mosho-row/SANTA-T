@@ -34,6 +34,14 @@ h3{font-size:17px;margin-bottom:8px}
 .small{font-size:12px;color:var(--muted);line-height:1.65}
 .intro-page{min-height:48svh;display:flex;flex-direction:column;justify-content:center}
 .intro-mark{font-size:62px;text-align:center;margin:10px}
+/* 「遊びかた」は物語イントロとは別デザインの操作ガイド */
+.howto-page{min-height:0;justify-content:flex-start;background:linear-gradient(160deg,#fffdf7 0%,#f2f8ed 100%);border:3px solid #9fc4a4;box-shadow:0 5px 0 #c7ddc6;padding:18px 16px}
+.howto-kicker{display:inline-block;align-self:center;background:#287b55;color:#fff;border-radius:99px;padding:5px 15px;font-size:12px;font-weight:1000;letter-spacing:2px;margin:0 0 7px}
+.howto-title{text-align:center;font-size:27px;color:#246b4a;margin:4px 0 14px}
+.howto-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.howto-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid #d7e7d4;border-radius:14px;padding:11px 12px;line-height:1.55;font-size:14px;font-weight:750}
+.howto-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e3f1df;color:#246b4a;font-size:17px;font-weight:1000}
+.howto-tip{margin:13px 2px 0;padding:10px 12px;border-radius:12px;background:#fff1d4;color:#825b1c;font-size:12px;line-height:1.55;font-weight:800}
 .profile-grid{display:grid;grid-template-columns:142px minmax(0,1fr);gap:13px;align-items:center}
 .child-art{height:190px;border-radius:18px;background:#fce7d9;display:grid;place-items:center;font-size:82px;border:2px solid #f3d3c1;overflow:hidden;position:relative}.child-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;transform:none}.child-art .child-loading{font-size:12px;color:var(--muted);transform:none}
 .child-name{font-size:24px;color:var(--red);font-weight:1000}
@@ -68,16 +76,29 @@ h3{font-size:17px;margin-bottom:8px}
 .score-big{text-align:center;font-size:32px;font-weight:1000;color:var(--green)}
 .breakdown{background:#fff;border-radius:14px;padding:12px;line-height:1.9;font-size:13px;margin:12px 0}
 .rank-grade{font-size:46px;line-height:1;font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:2px 2px 0 #8c5b20;text-align:center;margin:8px 0}.result-rank{font-size:24px;color:var(--red);font-weight:1000;text-align:center;font-family:Georgia,"Yu Mincho",serif;letter-spacing:1px}
-.rank-santa{position:relative;text-align:center;margin:0 auto 4px;min-height:280px;display:grid;place-items:center;isolation:isolate}
-.rank-santa img{display:block;width:min(78vw,330px);height:270px;object-fit:contain;margin:auto;position:relative;z-index:1;filter:drop-shadow(0 5px 8px rgba(60,40,20,.2))}
+ .rank-santa{position:relative;text-align:center;margin:0 auto 4px;min-height:300px;display:grid;place-items:center;isolation:isolate;overflow:visible;animation:rankEntrance .9s cubic-bezier(.16,1,.3,1) both}
+.rank-santa:before,.rank-santa:after{content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:0;z-index:0}
+.rank-santa img{display:block;width:min(78vw,330px);height:285px;object-fit:contain;margin:auto;position:relative;z-index:1;filter:drop-shadow(0 5px 8px rgba(60,40,20,.2))}
 .rank-d img{filter:drop-shadow(0 3px 4px rgba(70,60,50,.12))}
-.rank-c img{animation:rankC 2.8s ease-in-out infinite}
-.rank-b img{filter:drop-shadow(0 0 8px rgba(255,190,40,.6));animation:rankB 2.4s ease-in-out infinite}
-.rank-a img{filter:drop-shadow(0 0 12px rgba(255,190,30,.8));animation:rankA 2.2s ease-in-out infinite}
-.rank-s img{filter:drop-shadow(0 0 15px rgba(255,170,35,.9));animation:rankS 2s ease-in-out infinite}
-.rank-ss img{filter:drop-shadow(0 0 20px rgba(255,185,35,1));animation:rankSS 1.8s ease-in-out infinite}
-.rank-sss:before{content:"";position:absolute;inset:2% 7%;z-index:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,#fff8c9,transparent,#ffe58b,transparent,#fff,transparent);filter:blur(13px);animation:godRay 7s linear infinite}
-.rank-sss img{width:min(88vw,380px);height:300px;filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #ffe28a);animation:godAura 2.2s ease-in-out infinite}
+.rank-c:before{inset:12% 18%;opacity:.65;background:radial-gradient(circle,rgba(255,244,178,.85),rgba(255,244,178,0) 68%);animation:softGlow 2.8s ease-in-out infinite}
+.rank-c:after{inset:16% 20%;opacity:.55;background:radial-gradient(circle at 25% 28%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 66%,#fff0a8 0 3px,transparent 4px);animation:sparkle 2.5s ease-in-out infinite alternate}
+.rank-b:before{inset:8% 13%;opacity:.8;background:radial-gradient(circle,rgba(255,207,77,.62),rgba(255,207,77,0) 70%);animation:softGlow 2.4s ease-in-out infinite}
+.rank-a:before,.rank-s:before,.rank-ss:before,.rank-sss:before{inset:1% 5%;opacity:.9;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,218,112,.75) 10%,transparent 13% 23%,rgba(255,245,190,.85) 25%,transparent 28% 40%,rgba(255,211,91,.7) 43%,transparent 46% 60%,rgba(255,245,190,.8) 63%,transparent 66% 78%,rgba(255,211,91,.7) 81%,transparent 84%);filter:blur(7px);animation:godRay 12s linear infinite}
+.rank-a:before{opacity:.48;filter:blur(12px)}
+.rank-s:before{opacity:.68;filter:blur(9px);animation-duration:9s}
+.rank-ss:before{opacity:.9;filter:blur(6px);animation-duration:6s}
+.rank-s:after,.rank-ss:after,.rank-sss:after{inset:10% 15%;opacity:.8;background:radial-gradient(circle at 20% 28%,#fff 0 2px,transparent 3px),radial-gradient(circle at 76% 20%,#ffe28a 0 3px,transparent 4px),radial-gradient(circle at 85% 68%,#fff 0 2px,transparent 3px),radial-gradient(circle at 15% 75%,#ffe28a 0 3px,transparent 4px);animation:sparkle 1.8s ease-in-out infinite alternate}
+.rank-ss:after{inset:4% 8%;animation-duration:1.25s}
+.rank-sss:before{inset:-2% 0;background:conic-gradient(from 0deg,transparent 0 5%,rgba(255,255,255,.98) 7%,transparent 10% 18%,rgba(255,226,138,.95) 20%,transparent 23% 32%,rgba(255,255,255,.98) 35%,transparent 38% 48%,rgba(255,226,138,.95) 51%,transparent 54% 65%,rgba(255,255,255,.98) 68%,transparent 71% 82%,rgba(255,226,138,.95) 85%,transparent 88%);filter:blur(5px);opacity:1;animation:godRay 4s linear infinite}
+.rank-sss:after{inset:0 3%;opacity:1;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),transparent 60%),radial-gradient(circle at 15% 20%,#fff 0 3px,transparent 4px),radial-gradient(circle at 84% 23%,#ffe28a 0 4px,transparent 5px),radial-gradient(circle at 88% 76%,#fff 0 3px,transparent 4px),radial-gradient(circle at 12% 75%,#ffe28a 0 4px,transparent 5px);animation:sparkle .75s ease-in-out infinite alternate}
+.rank-b img{filter:drop-shadow(0 0 10px rgba(255,190,40,.8));animation:rankB 2.4s ease-in-out infinite}
+.rank-a img{filter:drop-shadow(0 0 15px rgba(255,190,30,.9));animation:rankA 2.2s ease-in-out infinite}
+.rank-s img{filter:drop-shadow(0 0 20px rgba(255,170,35,1));animation:rankS 2s ease-in-out infinite}
+.rank-ss img{filter:drop-shadow(0 0 25px rgba(255,185,35,1));animation:rankSS 1.8s ease-in-out infinite}
+.rank-sss img{width:min(88vw,380px);height:310px;filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 32px #ffe28a);animation:godAura 1.6s ease-in-out infinite}
+@keyframes rankEntrance{from{opacity:0;transform:translateY(24px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softGlow{50%{transform:scale(1.08);opacity:.95}}
+@keyframes sparkle{from{transform:scale(.94);opacity:.35}to{transform:scale(1.06);opacity:1}}
 @keyframes rankC{50%{filter:drop-shadow(0 0 9px #fff0a8)}}
 @keyframes rankB{50%{transform:scale(1.025)}}
 @keyframes rankA{50%{transform:scale(1.035);filter:drop-shadow(0 0 18px #ffd76b)}}
@@ -85,7 +106,7 @@ h3{font-size:17px;margin-bottom:8px}
 @keyframes rankSS{50%{transform:scale(1.055);filter:drop-shadow(0 0 30px #ffbd35)}}
 @keyframes godRay{to{transform:rotate(360deg)}}
 @keyframes godAura{50%{transform:scale(1.045);filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 36px #ffe28a)}}
-@media(prefers-reduced-motion:reduce){.rank-santa img,.rank-sss:before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rank-santa img,.rank-santa:before,.rank-santa:after{animation:none!important}}
 .hidden{display:none!important}
 .progressbar{height:8px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0 13px}
 .progressbar span{display:block;height:100%;background:var(--green);width:20%;transition:width .25s}
@@ -245,7 +266,7 @@ const GIFT_DATA = [
  ],hobby:["動物","お絵かき","お人形遊び"]},
  {id:"encyclopedia",name:"図鑑",art:"📚",attributes:[
    {id:"theme",label:"テーマ",type:"generic",options:[{value:"動物",icon:"🐾"},{value:"恐竜",icon:"🦖"},{value:"宇宙",icon:"🪐"}]},
-   {id:"difficulty",label:"難しさ",type:"generic",options:[{value:"かんたん",icon:"🌱"},{value:"むずかしい",icon:"🔍"}]}
+   {id:"difficulty",label:"難しさ",type:"generic",options:[{value:"かんたん",icon:"🌱"},{value:"ふつう",icon:"📖"},{value:"むずかしい",icon:"🔍"}]}
  ],hints:["家に図鑑が何冊かあるよ。","生き物の名前を調べることがあるんだって。","図鑑を見ながら絵を描くことがあるよ。","博物館の展示を見るのが好きみたい。","知らないことを調べるのが好きなんだって。"],events:[
  "学校で化石の話を聞いてから、ずっと気になっているみたいだよ。",
  "公園で見つけた虫の名前を、家族に聞いていたんだって。",
@@ -321,7 +342,7 @@ const ATTRIBUTE_HINTS = {
  ],
  encyclopedia:[
   {"動物":["動物の写真が載った本を探していたみたい。","動物の名前がたくさん載っている本を見ていたよ。"],"恐竜":["恐竜の骨や化石の本を気にしていたよ。","恐竜の大きさを比べるページをじっと見ていたんだって。"],"宇宙":["星や惑星の写真が載った本を見ていたんだって。","月や惑星について書かれたページを開いていたよ。"]},
-  {"かんたん":["絵や写真が多く、やさしく読める図鑑を見ていたよ。","はじめてでも読みやすそうな図鑑を手に取っていたんだって。"],"むずかしい":["詳しい説明や専門的な内容が載った図鑑を見ていたよ。","細かな情報まで調べられる図鑑をじっくり読んでいたんだって。"]}
+  {"かんたん":["絵や写真が多く、やさしく読める図鑑を見ていたよ。","はじめてでも読みやすそうな図鑑を手に取っていたんだって。"],"ふつう":["説明と写真のバランスがよい図鑑を見ていたよ。","基本的なことをしっかり調べられる図鑑を選んでいたんだって。"],"むずかしい":["詳しい説明や専門的な内容が載った図鑑を見ていたよ。","細かな情報まで調べられる図鑑をじっくり読んでいたんだって。"]}
  ],
  game:[
   {"1人で遊ぶ":["自分のペースで進められる遊びの話をしていたよ。","一人でじっくり遊べるゲームを探していたんだって。"],"対戦して遊ぶ":["友達と勝ち負けを競う遊びの話をしていたんだって。","誰かと競い合うゲームの映像を見ていたよ。"],"協力して遊ぶ":["誰かと力を合わせて進める遊びに興味があるみたい。","友達と一緒にクリアするゲームの話をしていたよ。"]},
@@ -477,10 +498,16 @@ function renderIntro(){
  const pages=[
   {title:"もうすぐ、クリスマス！",text:["今年もクリスマスが近づきました。","世界中の子どもたちにプレゼントを届けるサンタクロース。","実は、サンタクロースになるためには、ある大切な試験があるのです。"],art:"🎄"},
   {title:"サンタクロース試験に挑戦！",text:["試験の内容は、とってもシンプル。","5人の子どもたちが欲しがっているプレゼントを当てること！","プロフィールやヒントを手がかりに、ぴったりのプレゼントを選びましょう。","きみは立派なサンタクロースになれるかな？"],art:"🎁"},
-  {title:"プレゼントを推理しよう！",text:["子どもの欲しいプレゼントを推理しよう。","ヒントカードにはその子のプレゼントのヒントが見られるよ。ただし、ヒントは開く度に減点されるよ。","5人全員のプレゼントを選んで、高得点を目指そう！"],art:"🎁"}
  ];
  const p=pages[state.introPage];
- $("introContent").innerHTML=`<div class="intro-mark">${p.art}</div><h2 class="center">${p.title}</h2>${p.text.map(t=>`<p class="lead center">${t}</p>`).join("")}`;
+ const guide=state.introPage===2;
+ if(guide){
+  $("introContent").className="panel intro-page howto-page";
+  $("introContent").innerHTML=`<div class="howto-kicker">HOW TO PLAY</div><h2 class="howto-title">遊びかた</h2><ul class="howto-list"><li><span class="howto-num">1</span><span><b>プロフィールをチェック</b><br>子どもの好きなことや「最近のできごと」から、欲しいプレゼントを推理しよう。</span></li><li><span class="howto-num">2</span><span><b>ヒントカードを開く</b><br>カードを開くと、プレゼントのヒントが読めるよ。開くたびに減点されるので慎重に！</span></li><li><span class="howto-num">3</span><span><b>プレゼントを選ぶ</b><br>本体と2つの属性を選んで、その子への回答を決定しよう。</span></li><li><span class="howto-num">4</span><span><b>5人全員にプレゼント</b><br>できるだけ少ないヒントで、全員のプレゼントを正解させて高得点を目指そう。</span></li></ul><div class="howto-tip">💡 ヒントを使うか、プロフィールから推理するかが高得点のカギだよ！</div>`;
+ }else{
+  $("introContent").className="panel intro-page";
+  $("introContent").innerHTML=`<div class="intro-mark">${p.art}</div><h2 class="center">${p.title}</h2>${p.text.map(t=>`<p class="lead center">${t}</p>`).join("")}`;
+ }
  $("introProgress").style.width=`${Math.round((state.introPage+1)/3*100)}%`;
  $("introNext").textContent=state.introPage<2?"つぎへ":"試験スタート！";
 }
@@ -566,7 +593,7 @@ function showResult(testMode=false){
  const rankImg=RANK_IMAGE_DATA[rank.grade];
  $("rankSanta").innerHTML=`<img src="${rankImg}" alt="${rank.grade} ${rank.name}">`;
  $("rankSanta").className=`rank-santa rank-${rank.grade.toLowerCase()}`;
- $("finalScore").textContent=`${state.total}点`;
+ $("finalScore").textContent=`${state.total}点／650点`;
  $("resultHeading").textContent=testMode?"制作テスト結果":"サンタクロース試験 結果発表！";
  $("roundList").textContent=testMode?"テスト用の点数で表示中。通常プレイの記録には反映されません。":"";
  $("returnTitle").classList.remove("hidden");showScreen("resultScreen");

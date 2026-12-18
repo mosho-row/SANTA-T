@@ -118,23 +118,30 @@ h3{font-size:17px;margin-bottom:8px}
 .hidden{display:none!important}
 @media(max-width:420px){.hint-row{gap:6px}.hint-card{min-width:0}}
 
-/* ランク別の画面全体演出。称号絵・得点・コメントより背面に表示 */
-#resultScreen{position:relative;isolation:isolate;overflow:hidden}
-#rankEffect{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;overflow:hidden}
-#resultScreen .panel{position:relative;z-index:1}
-#rankEffect:before,#rankEffect:after{content:"";position:absolute;inset:-20%;opacity:0}
-#rankEffect.rankfx-b:before{opacity:.42;background:radial-gradient(circle at 20% 20%,#fff4a8 0 2px,transparent 4px),radial-gradient(circle at 70% 40%,#ffe7a0 0 2px,transparent 4px),radial-gradient(circle at 45% 75%,#fff 0 2px,transparent 4px);animation:rankFloat 3.8s ease-in-out infinite alternate}
-#rankEffect.rankfx-a:before,#rankEffect.rankfx-s:before,#rankEffect.rankfx-ss:before,#rankEffect.rankfx-sss:before{opacity:.55;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 18deg,rgba(255,220,120,.24) 20deg 22deg,transparent 24deg 36deg);animation:rankfxSpin 18s linear infinite}
-#rankEffect.rankfx-a:after,#rankEffect.rankfx-s:after,#rankEffect.rankfx-ss:after,#rankEffect.rankfx-sss:after{opacity:.45;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 4px),radial-gradient(circle at 82% 25%,#ffe9a6 0 3px,transparent 5px),radial-gradient(circle at 75% 80%,#fff 0 2px,transparent 4px),radial-gradient(circle at 22% 78%,#ffd66a 0 3px,transparent 5px);animation:rankFloat 2.3s ease-in-out infinite alternate}
-#rankEffect.rankfx-s:before{opacity:.68;animation-duration:12s}
-#rankEffect.rankfx-ss:before{opacity:.82;animation-duration:8s}
-#rankEffect.rankfx-ss:after{opacity:.72;animation-duration:1.4s}
-#rankEffect.rankfx-sss:before{opacity:.96;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 12deg,rgba(255,255,255,.38) 14deg 16deg,rgba(255,220,120,.32) 17deg 19deg,transparent 21deg 30deg);animation:rankfxSpin 5s linear infinite}
-#rankEffect.rankfx-sss:after{opacity:1;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.32),transparent 65%),radial-gradient(circle at 12% 18%,#fff 0 3px,transparent 5px),radial-gradient(circle at 86% 20%,#ffe8a0 0 4px,transparent 6px),radial-gradient(circle at 82% 82%,#fff 0 3px,transparent 5px),radial-gradient(circle at 18% 80%,#ffe8a0 0 4px,transparent 6px);animation:rankFloat 1.1s ease-in-out infinite alternate}
-@keyframes rankfxSpin{to{transform:rotate(360deg) scale(1.08)}}
-@keyframes rankFloat{from{transform:translateY(-8px);filter:brightness(1)}to{transform:translateY(10px);filter:brightness(1.22)}}
-@media(prefers-reduced-motion:reduce){#rankEffect:before,#rankEffect:after{animation:none!important}}
 
+/* ランク演出：A以下は演出なし。S以上は画面最前面に控えめな降雪・星 */
+#resultScreen{position:relative;isolation:isolate;overflow:hidden}
+#rankEffect{display:none!important}
+#resultScreen .panel{position:relative;z-index:1}
+.rank-santa:before,.rank-santa:after{display:none!important;animation:none!important}
+.rank-santa img{animation:none!important;filter:drop-shadow(0 5px 8px rgba(60,40,20,.2))!important}
+#rankParticles{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden;display:none}
+#rankParticles.active{display:block}
+.rank-particle{position:absolute;top:-9vh;left:var(--x);font-size:var(--size);line-height:1;color:var(--tone);
+  opacity:var(--alpha);text-shadow:0 0 7px rgba(255,255,255,.65);
+  animation:rankParticleFall var(--duration) linear var(--delay) infinite}
+#rankParticles.rankfx-s .rank-particle{color:#fff;filter:drop-shadow(0 0 4px rgba(160,205,255,.65))}
+#rankParticles.rankfx-ss .rank-particle.star,
+#rankParticles.rankfx-sss .rank-particle.star{color:#ffe58a;text-shadow:0 0 8px rgba(255,220,120,.9)}
+#rankParticles.rankfx-sss:after{content:"";position:absolute;left:50%;top:-5vh;width:min(76vw,520px);height:112vh;
+  transform:translateX(-50%);opacity:.24;
+  background:linear-gradient(180deg,rgba(255,255,245,.72) 0%,rgba(255,244,205,.28) 42%,rgba(255,244,205,0) 100%);
+  clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);mix-blend-mode:screen}
+@keyframes rankParticleFall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin))}
+}
+@media(prefers-reduced-motion:reduce){.rank-particle{animation:none!important;top:var(--rest,40vh)}}
 </style>
 </head>
 <body>
@@ -236,6 +243,7 @@ h3{font-size:17px;margin-bottom:8px}
 
   <section class="screen" id="resultScreen">
     <div id="rankEffect" aria-hidden="true"></div>
+    <div id="rankParticles" aria-hidden="true"></div>
     <div class="panel center">
       <h2 id="resultHeading">サンタクロース試験 結果発表！</h2>
       <div class="rank-santa rank-d" id="rankSanta"></div>
@@ -380,14 +388,21 @@ function getCompatibleCommonHints(gift,attrs){
    return true;
   });
  }
- if(gift.id==="encyclopedia" && attrs[1]!=="動物"){
-  pool=pool.filter(h=>h.text!=="動物や生き物に関するものが気になる");
+ // 図鑑はテーマ属性と共通ヒントの分野を照合する。
+ // 現在のテーマに存在しない乗り物系のヒントは、図鑑では常に除外。
+ if(gift.id==="encyclopedia"){
+  const theme=attrs[0];
+  pool=pool.filter(h=>{
+   if(h.text==="動物や生き物に関するものが気になる") return theme==="動物";
+   if(h.text==="乗り物の種類や違いを知るのが好き") return false;
+   return true;
+  });
  }
  return pool.map(h=>h.text);
 }
 function buildHintSet(gift,attrs){
  const commonPool=getCompatibleCommonHints(gift,attrs);
- // 図鑑の一般ヒントから、選ばれたテーマと別分野を連想させる文を除外する。
+ // 図鑑の一般ヒントはテーマ別の共通ヒント検査を通したものだけを使う。
  let bodyHints=gift.hints;
  if(gift.id==="encyclopedia") bodyHints=["家に図鑑が何冊かあるよ。","図鑑を見ながら絵を描くことがあるよ。","知らないことを調べるのが好きなんだって。"];
  const sources=[commonPool,bodyHints,ATTRIBUTE_HINTS[gift.id][0][attrs[0]],ATTRIBUTE_HINTS[gift.id][1][attrs[1]]];
@@ -615,8 +630,30 @@ function showResult(testMode=false){
   $("rankComment").textContent=rankComments[rank.grade];
  $("rankSanta").innerHTML=`<img src="${rankImg}" alt="${rank.grade} ${rank.name}">`;
  $("rankSanta").className=`rank-santa rank-${rank.grade.toLowerCase()}`;
- const effectClass={D:"",C:"",B:"rankfx-b",A:"rankfx-a",S:"rankfx-s",SS:"rankfx-ss",SSS:"rankfx-sss"}[rank.grade]||"";
- $("rankEffect").className=effectClass;
+ const effectClass={D:"",C:"",B:"",A:"",S:"rankfx-s",SS:"rankfx-ss",SSS:"rankfx-sss"}[rank.grade]||"";
+ $("rankEffect").className="";
+ const particleLayer=$("rankParticles");
+ particleLayer.innerHTML="";
+ particleLayer.className="";
+ if(["S","SS","SSS"].includes(rank.grade)){
+   particleLayer.className=`active ${effectClass}`;
+   const count=rank.grade==="S"?24:rank.grade==="SS"?34:44;
+   for(let i=0;i<count;i++){
+     const particle=document.createElement("span");
+     const isStar=rank.grade!=="S" && i%3===0;
+     particle.className=`rank-particle${isStar?" star":""}`;
+     particle.textContent=isStar?"✦":"❄";
+     particle.style.setProperty("--x",`${(i*37)%100}%`);
+     particle.style.setProperty("--size",`${isStar?12+(i%4)*3:14+(i%5)*3}px`);
+     particle.style.setProperty("--tone",isStar?"#ffe58a":"#ffffff");
+     particle.style.setProperty("--alpha",`${isStar?.72:.62}`);
+     particle.style.setProperty("--duration",`${8+(i%7)*1.7}s`);
+     particle.style.setProperty("--delay",`${-((i*1.31)%14)}s`);
+     particle.style.setProperty("--drift",`${((i*19)%81)-40}px`);
+     particle.style.setProperty("--spin",`${(i%2?1:-1)*(180+(i%5)*120)}deg`);
+     particleLayer.appendChild(particle);
+   }
+ }
  $("finalScore").textContent=`${state.total}点／650点`;
  $("resultHeading").textContent=testMode?"制作テスト結果":"サンタクロース試験 結果発表！";
  $("roundList").textContent=testMode?"テスト用の点数で表示中。通常プレイの記録には反映されません。":"";

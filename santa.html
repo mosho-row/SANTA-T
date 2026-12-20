@@ -133,11 +133,16 @@ h3{font-size:17px;margin-bottom:8px}
 #rankParticles.rankfx-s .rank-particle{color:#fff;filter:drop-shadow(0 0 4px rgba(160,205,255,.65))}
 #rankParticles.rankfx-ss .rank-particle.star,
 #rankParticles.rankfx-sss .rank-particle.star{color:#ffe58a;text-shadow:0 0 12px rgba(255,220,120,1),0 0 24px rgba(255,190,70,.85);filter:drop-shadow(0 0 5px rgba(255,220,120,.9))}
+#rankParticles.rankfx-a .rank-particle.confetti,
 #rankParticles.rankfx-sss .rank-particle.confetti{display:block;width:var(--confetti-w);height:var(--confetti-h);font-size:0;line-height:0;
   background:var(--confetti-color);border-radius:var(--confetti-round);box-shadow:0 0 5px rgba(255,255,255,.35);
   opacity:.9;text-shadow:none;filter:drop-shadow(0 0 2px rgba(255,230,160,.3))}
-#rankParticles.rankfx-sss .rank-particle.bell,
-#rankParticles.rankfx-sss .rank-particle.confetti{filter:drop-shadow(0 0 5px rgba(255,220,120,.85))}
+#rankParticles.rankfx-sss .rank-particle.bell{font-size:var(--size);filter:drop-shadow(0 0 4px rgba(255,220,120,.65))}
+#rankParticles.rankfx-a .rank-particle.confetti{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}
+#rankParticles.rankfx-sss .rank-particle.confetti{filter:drop-shadow(0 0 3px rgba(255,220,120,.35))}
+.rank-particle.angel{width:34px;height:42px;top:-12vh;left:var(--x);font-size:0;opacity:.72;
+  filter:drop-shadow(0 0 7px rgba(255,220,120,.8));animation:rankParticleFall var(--duration) linear var(--delay) infinite}
+.rank-particle.angel svg{width:100%;height:100%;overflow:visible}
 /* SSS専用：称号イラストの背後に広がる金色のオーラ。前面の雪・星・紙吹雪・ベルとは別レイヤー */
 #rankSanta.rank-sss:before{display:block!important;content:"";position:absolute;z-index:0;pointer-events:none;
   left:50%;top:50%;width:115%;height:112%;transform:translate(-50%,-50%);
@@ -644,33 +649,46 @@ function showResult(testMode=false){
   $("rankComment").textContent=rankComments[rank.grade];
  $("rankSanta").innerHTML=`<img src="${rankImg}" alt="${rank.grade} ${rank.name}">`;
  $("rankSanta").className=`rank-santa rank-${rank.grade.toLowerCase()}`;
- const effectClass={D:"",C:"",B:"",A:"",S:"rankfx-s",SS:"rankfx-ss",SSS:"rankfx-sss"}[rank.grade]||"";
+ const effectClass={D:"",C:"",B:"",A:"rankfx-a",S:"rankfx-s",SS:"rankfx-ss",SSS:"rankfx-sss"}[rank.grade]||"";
  $("rankEffect").className="";
  const particleLayer=$("rankParticles");
  particleLayer.innerHTML="";
  particleLayer.className="";
- if(["S","SS","SSS"].includes(rank.grade)){
+ if(["A","S","SS","SSS"].includes(rank.grade)){
    particleLayer.className=`active ${effectClass}`;
-   const count=rank.grade==="S"?24:rank.grade==="SS"?34:60;
+   const count=rank.grade==="A"?42:rank.grade==="S"?24:rank.grade==="SS"?34:60;
    for(let i=0;i<count;i++){
      const particle=document.createElement("span");
-     const isBell=rank.grade==="SSS" && i%10===0;
-     const isConfetti=rank.grade==="SSS" && i%10===5;
-     const isStar=rank.grade!=="S" && !isBell && !isConfetti && i%3===0;
-     particle.className=`rank-particle${isStar?" star":""}${isBell?" bell":""}${isConfetti?" confetti":""}`;
+     const isBell=rank.grade==="SSS" && i%12===0;
+     const isConfetti=(rank.grade==="A" || rank.grade==="SSS") && i%4===1;
+     const isAngel=rank.grade==="SSS" && i%17===8;
+     const isStar=rank.grade!=="A" && rank.grade!=="S" && !isBell && !isConfetti && !isAngel && i%3===0;
+     particle.className=`rank-particle${isStar?" star":""}${isBell?" bell":""}${isConfetti?" confetti":""}${isAngel?" angel":""}`;
      particle.textContent=isBell?"🔔":isStar?"✦":"❄";
+     if(isAngel){
+       particle.innerHTML=`<svg viewBox="0 0 100 120" aria-hidden="true">
+       <g fill="#dcae35" stroke="#fff0a5" stroke-width="2" stroke-linejoin="round">
+       <path d="M48 47 C25 20 8 24 5 10 C27 8 43 19 52 39 C65 16 83 12 96 20 C82 28 72 39 57 52Z"/>
+       <circle cx="51" cy="24" r="12"/><ellipse cx="51" cy="9" rx="19" ry="6" fill="none" stroke-width="4"/>
+       <path d="M39 39 Q51 31 64 41 L70 67 L59 76 L42 69Z"/>
+       <path d="M42 45 L23 35 L17 41 L39 57Z M61 46 L78 34 L84 40 L65 58Z"/>
+       <path d="M44 68 L36 93 L43 97 L54 76 L62 95 L70 92 L62 67Z"/>
+       <path d="M18 34 L8 30 L5 37 L17 43Z" fill="#7d4c18"/>
+       </g><path d="M7 28 L0 26 L0 39 L7 37Z" fill="#7d4c18"/>
+       </svg>`;
+     }
      particle.style.setProperty("--x",`${(i*37)%100}%`);
      if(isConfetti){
-       const confettiColors=["#e94343","#28a85b","#ffd34f","#3da7e8","#f7f1df","#e88ad4"];
+       const confettiColors=["#d71920","#ef3038","#087f3d","#11994b"];
        particle.style.setProperty("--confetti-color",confettiColors[i%confettiColors.length]);
        particle.style.setProperty("--confetti-w",`${5+(i%4)*2}px`);
        particle.style.setProperty("--confetti-h",`${9+(i%5)*3}px`);
        particle.style.setProperty("--confetti-round",i%3===0?"50%":"1px");
        particle.style.setProperty("--size","0px");
      }
-     particle.style.setProperty("--size",`${isBell?22+(i%3)*5:isConfetti?24+(i%4)*5:isStar?(rank.grade==="SSS"?30+(i%4)*6:24+(i%4)*5):14+(i%5)*3}px`);
-     particle.style.setProperty("--tone",isStar||isBell||isConfetti?"#ffe58a":"#ffffff");
-     particle.style.setProperty("--alpha",`${isBell||isConfetti?.82:isStar?.72:.62}`);
+     particle.style.setProperty("--size",`${isBell?16+(i%3)*3:isConfetti?24+(i%4)*5:isStar?(rank.grade==="SSS"?30+(i%4)*6:24+(i%4)*5):14+(i%5)*3}px`);
+     particle.style.setProperty("--tone",isStar||isBell?"#ffe58a":"#ffffff");
+     particle.style.setProperty("--alpha",`${isBell?.68:isConfetti?.92:isAngel?.78:isStar?.72:.62}`);
      particle.style.setProperty("--duration",`${8+(i%7)*1.7}s`);
      particle.style.setProperty("--delay",`${-((i*1.31)%14)}s`);
      particle.style.setProperty("--drift",`${((i*19)%81)-40}px`);

@@ -133,6 +133,9 @@ h3{font-size:17px;margin-bottom:8px}
 #rankParticles.rankfx-s .rank-particle{color:#fff;filter:drop-shadow(0 0 4px rgba(160,205,255,.65))}
 #rankParticles.rankfx-ss .rank-particle.star,
 #rankParticles.rankfx-sss .rank-particle.star{color:#ffe58a;text-shadow:0 0 12px rgba(255,220,120,1),0 0 24px rgba(255,190,70,.85);filter:drop-shadow(0 0 5px rgba(255,220,120,.9))}
+#rankParticles.rankfx-sss .rank-particle.confetti{display:block;width:var(--confetti-w);height:var(--confetti-h);font-size:0;line-height:0;
+  background:var(--confetti-color);border-radius:var(--confetti-round);box-shadow:0 0 5px rgba(255,255,255,.35);
+  opacity:.9;text-shadow:none;filter:drop-shadow(0 0 2px rgba(255,230,160,.3))}
 #rankParticles.rankfx-sss .rank-particle.bell,
 #rankParticles.rankfx-sss .rank-particle.confetti{filter:drop-shadow(0 0 5px rgba(255,220,120,.85))}
 /* SSS専用：称号イラストの背後に広がる金色のオーラ。前面の雪・星・紙吹雪・ベルとは別レイヤー */
@@ -655,8 +658,16 @@ function showResult(testMode=false){
      const isConfetti=rank.grade==="SSS" && i%10===5;
      const isStar=rank.grade!=="S" && !isBell && !isConfetti && i%3===0;
      particle.className=`rank-particle${isStar?" star":""}${isBell?" bell":""}${isConfetti?" confetti":""}`;
-     particle.textContent=isBell?"🔔":isConfetti?"🎊":isStar?"✦":"❄";
+     particle.textContent=isBell?"🔔":isStar?"✦":"❄";
      particle.style.setProperty("--x",`${(i*37)%100}%`);
+     if(isConfetti){
+       const confettiColors=["#e94343","#28a85b","#ffd34f","#3da7e8","#f7f1df","#e88ad4"];
+       particle.style.setProperty("--confetti-color",confettiColors[i%confettiColors.length]);
+       particle.style.setProperty("--confetti-w",`${5+(i%4)*2}px`);
+       particle.style.setProperty("--confetti-h",`${9+(i%5)*3}px`);
+       particle.style.setProperty("--confetti-round",i%3===0?"50%":"1px");
+       particle.style.setProperty("--size","0px");
+     }
      particle.style.setProperty("--size",`${isBell?22+(i%3)*5:isConfetti?24+(i%4)*5:isStar?(rank.grade==="SSS"?30+(i%4)*6:24+(i%4)*5):14+(i%5)*3}px`);
      particle.style.setProperty("--tone",isStar||isBell||isConfetti?"#ffe58a":"#ffffff");
      particle.style.setProperty("--alpha",`${isBell||isConfetti?.82:isStar?.72:.62}`);

@@ -26,7 +26,8 @@ h3{font-size:17px;margin-bottom:8px}
 .center{text-align:center}
 .hero{position:relative;display:grid;place-items:center;min-height:43svh;text-align:center;position:relative}
 .hero .santa{display:block;width:clamp(145px,42vw,220px);height:clamp(155px,43vw,230px);object-fit:contain;filter:drop-shadow(0 5px 5px rgba(73,59,50,.2));margin:8px auto}
-.versionTag{position:relative;align-self:center;margin-top:8px;font-size:11px;font-weight:700;color:#9b7650;opacity:.75}
+.versionTag{position:relative;left:auto;right:auto;bottom:auto;top:0!important;align-self:center;text-align:center;margin:8px auto 0;font-size:12px;font-weight:700;color:#9b7650;opacity:.85;z-index:5}
+#titleScreen{position:relative;padding-bottom:36px}
 .subtitle{display:inline-block;background:var(--red);color:white;border-radius:99px;padding:8px 18px;font-weight:900;box-shadow:0 4px 0 #a93631}
 .btn{border:0;border-radius:16px;padding:15px 18px;font-weight:1000;font-size:17px;box-shadow:0 4px 0 rgba(75,45,30,.16);width:100%;margin-top:8px}
 .primary{background:var(--red);color:#fff}
@@ -144,12 +145,12 @@ h3{font-size:17px;margin-bottom:8px}
 #rankParticles.rankfx-a .rank-particle.confetti{display:block}
 /* SSS専用：称号イラストの背後に広がる金色のオーラ。前面の雪・星・紙吹雪・ベルとは別レイヤー */
 #rankSanta.rank-sss:before{display:block!important;content:"";position:absolute;z-index:0;pointer-events:none;
-  left:50%;top:50%;width:220%;height:205%;transform:translate(-50%,-50%);
+  left:50%;top:50%;width:187%;height:174.25%;transform:translate(-50%,-50%);
   opacity:1;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(255,250,205,.92) 0%,rgba(255,235,135,.68) 28%,rgba(255,205,65,.34) 52%,rgba(255,180,35,0) 78%);
   filter:blur(7px);animation:sssAuraPulse 3.2s ease-in-out infinite}
 #rankSanta.rank-sss:after{display:block!important;content:"";position:absolute;z-index:0;pointer-events:none;
-  left:50%;top:50%;width:148%;height:140%;transform:translate(-50%,-50%);
+  left:50%;top:50%;width:125.8%;height:119%;transform:translate(-50%,-50%);
   border:3.2px solid rgba(255,230,125,.68);border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(255,250,205,.38) 0deg,rgba(255,250,205,.38) 2deg,rgba(255,195,65,0) 5deg,rgba(255,195,65,0) 12deg);
   box-shadow:0 0 22.4px rgba(255,225,115,.85),inset 0 0 24px rgba(255,220,105,.5);
@@ -204,7 +205,8 @@ h3{font-size:17px;margin-bottom:8px}
       <label class="setting-line"><input type="range" id="bgmVolume" min="0" max="100" value="35"> BGM音量</label>
       <label class="setting-line"><input type="checkbox" id="seToggle" checked> 効果音 ON</label>
       <label class="setting-line"><input type="range" id="seVolume" min="0" max="100" value="70"> 効果音音量</label>
-    <div class="versionTag">Ver.25</div>
+    </div>
+    <div class="versionTag">Ver.27</div>
   </section>
 
   <section class="screen" id="testScreen">
@@ -684,7 +686,7 @@ function showResult(testMode=false){
      const particle=document.createElement("span");
      const isBell=rank.grade==="SSS" && i%13===0;
      const isAngel=rank.grade==="SSS" && i%9===5;
-     const isConfetti=rank.grade==="A" && i%2===0;
+     const isConfetti=(rank.grade==="A" && i%2===0) || (rank.grade==="SSS" && i%9===2);
      const isStar=rank.grade!=="S" && !isBell && !isConfetti && !isAngel && i%3===0;
      particle.className=`rank-particle${isStar?" star":""}${isBell?" bell":""}${isConfetti?" confetti":""}${isAngel?" angel":""}`;
      particle.textContent=isBell?"🔔":isStar?"✦":isConfetti?"":"❄";

@@ -26,6 +26,7 @@ h1{font-size:clamp(36px,10vw,56px);line-height:1.05;color:var(--red);text-shadow
 h2{font-size:22px;color:var(--green);margin-bottom:8px}
 h3{font-size:17px;margin-bottom:8px}
 .lead{line-height:1.8;font-weight:700;word-break:normal;overflow-wrap:normal;line-break:strict}
+#introContent .lead{white-space:pre-line}
 .center{text-align:center}
 .hero{position:relative;display:grid;place-items:center;min-height:43svh;text-align:center;position:relative}
 .hero h1{font-family:"Zen Maru Gothic","Yu Gothic",system-ui,sans-serif;font-weight:900}
@@ -601,8 +602,8 @@ function startGame(){
 }
 function renderIntro(){
  const pages=[
-  {title:"もうすぐ、クリスマス！",text:["今年もクリスマスが近づきました。","世界中の子どもたちにプレゼントを届けるサンタクロース。","実は、サンタクロースになるためには、ある大切な試験があるのです。"],art:"🎄"},
-  {title:"サンタクロース試験に挑戦！",text:["試験の内容は、とってもシンプル。","5人の子どもたちが欲しがっているプレゼントを当てること！","プロフィールやヒントを手がかりに、ぴったりのプレゼントを選びましょう。","きみは立派なサンタクロースになれるかな？"],art:"🎁"},
+  {title:"もうすぐ、クリスマス！",text:["今年もクリスマスが\n近づきました。","世界中の子どもたちに\nプレゼントを届ける\nサンタクロース。","実は、サンタクロースに\nなるためには、ある\n大切な試験があるのです。"],art:"🎄"},
+  {title:"サンタクロース試験に挑戦！",text:["試験の内容は、\nとってもシンプル。","5人の子どもたちが\n欲しがっているプレゼントを\n当てること！","プロフィールやヒントを\n手がかりに、ぴったりの\nプレゼントを選びましょう。","きみは立派な\nサンタクロースに\nなれるかな？"],art:"🎁"},
  ];
  const p=pages[state.introPage];
  const guide=state.introPage===2;

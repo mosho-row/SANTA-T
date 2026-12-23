@@ -31,7 +31,7 @@ h3{font-size:17px;margin-bottom:8px}
 .hero{position:relative;display:grid;place-items:center;min-height:43svh;text-align:center;position:relative}
 .hero h1{font-family:"Zen Maru Gothic","Yu Gothic",system-ui,sans-serif;font-weight:900}
 .hero .santa{display:block;width:clamp(145px,42vw,220px);height:clamp(155px,43vw,230px);object-fit:contain;filter:drop-shadow(0 5px 5px rgba(73,59,50,.2));margin:8px auto}
-.versionTag{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(3px + env(safe-area-inset-bottom));font-size:12px;font-weight:700;color:#fff;background:#000;padding:4px 9px;border-radius:3px;opacity:1;z-index:2;pointer-events:none}
+.versionTag{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(3px + env(safe-area-inset-bottom));font-size:12px;font-weight:700;color:#fff;background:#000;padding:0 1px;border-radius:0;opacity:1;z-index:2;pointer-events:none;display:inline-block;width:max-content}
 #titleScreen{position:relative;padding-bottom:36px}
 #titleScreen>*:not(.versionTag){position:relative;z-index:1}
 .collection-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#fff5e8;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -222,7 +222,7 @@ h3{font-size:17px;margin-bottom:8px}
     </div>
     <button class="btn primary" id="startBtn">ゲームスタート！</button>
     <button class="btn light" id="settingsBtn">称号図鑑</button>
-    <div class="versionTag">Ver.32</div>
+    <div class="versionTag">Ver.34</div>
   </section>
 
   <section class="screen" id="testScreen">
@@ -602,8 +602,8 @@ function startGame(){
 }
 function renderIntro(){
  const pages=[
-  {title:"もうすぐ、クリスマス！",text:["今年もクリスマスが\n近づきました。","世界中の子どもたちに\nプレゼントを届ける\nサンタクロース。","実は、サンタクロースに\nなるためには、\nある大切な試験があるのです。"],art:"🎄"},
-  {title:"サンタクロース試験に挑戦！",text:["試験の内容はとってもシンプル。\n5人の子どもたちが\n欲しがっているプレゼントを\n当てること！\nプロフィールやヒントを手がかりに、\nぴったりのプレゼントを選びましょう。\nきみは立派なサンタクロースに\nなれるかな？"],art:"🎁"},
+  {title:"もうすぐ、クリスマス！",text:["今年もクリスマスが\n近づきました。","世界中の子どもたちに\nプレゼントを届ける\nサンタクロース。","実は、\nサンタクロースに\nなるためには、\nある大切な試験があるのです。"],art:"🎄"},
+  {title:"サンタクロース試験に挑戦！",text:["試験の内容はとってもシンプル。\n\n5人の子どもたちが\n欲しがっているプレゼントを当てること！\n\nプロフィールやヒントを手がかりに、\nぴったりのプレゼントを選びましょう。\n\nきみは立派なサンタクロースに\nなれるかな？"],art:"🎁"},
  ];
  const p=pages[state.introPage];
  const guide=state.introPage===2;
